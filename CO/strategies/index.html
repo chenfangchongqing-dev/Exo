@@ -241,22 +241,50 @@ a:focus-visible{outline-color:#f59e0b}
 #strategies .water-crosslink{margin-top:8px}
 @media(max-width:610px){#strategies .water-row{grid-template-columns:1fr}}
 
+
+/* Compact overview: independent expandable strategy and genre cards. */
+#strategies .strategy-step.strategy-fold{display:block;padding:0;border-bottom:1px solid #e5e7eb;scroll-margin-top:18px}
+#strategies .strategy-fold-summary{display:grid;grid-template-columns:38px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:17px 26px;cursor:pointer;list-style:none;background:#fff}
+#strategies .strategy-fold-summary:hover{background:#fffbeb}
+#strategies .strategy-fold-title{min-width:0;display:flex;flex-direction:column;gap:3px}
+#strategies .strategy-fold-title .strategy-phase{margin:0}
+#strategies .strategy-fold-name{font-size:18px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+#strategies .strategy-fold-body{padding:0 26px 19px 78px}
+#strategies .strategy-fold-body>p:first-child{margin-top:0}
+#strategies .genre-fold{padding:0;overflow:hidden}
+#strategies .genre-fold-summary{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;gap:12px;align-items:center;margin:0;padding:14px 18px;cursor:pointer;list-style:none}
+#strategies .genre-fold-summary:hover{background:#f1f5f9}
+#strategies .genre-fold-body{padding:0 18px 15px}
+#strategies .genre-fold-summary h6{margin:0 0 3px}
+#strategies .genre-fold-summary .fold-toggle{color:var(--genre-ink)}
+#strategies .strategy-fold-summary::-webkit-details-marker,#strategies .genre-fold-summary::-webkit-details-marker,.communiquer-fold-summary::-webkit-details-marker{display:none}
+#strategies .strategy-fold-summary::marker,#strategies .genre-fold-summary::marker,.communiquer-fold-summary::marker{content:""}
+.fold-toggle{display:grid;place-items:center;color:#b45309;font-size:22px;font-weight:600;line-height:1}
+.fold-toggle::after{content:"＋"}
+details[open]>summary>.fold-toggle::after{content:"−"}
+#strategies .strategy-fold-summary:focus-visible,#strategies .genre-fold-summary:focus-visible,.communiquer-fold-summary:focus-visible{outline:2px solid #f59e0b;outline-offset:-3px}
+.communiquer.communiquer-fold{padding:0;overflow:hidden}
+.communiquer-fold-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 26px;cursor:pointer;list-style:none}
+.communiquer-fold-summary:hover{background:#fffafa}
+.communiquer-fold-summary .communiquer-head h2{margin:0;font-size:clamp(19px,2.4vw,24px)}
+.communiquer-fold-summary .fold-toggle{color:#b52921;flex:none}
+.communiquer-fold-body{padding:0 26px 24px}
+@media(max-width:610px){#strategies .strategy-fold-summary{grid-template-columns:29px minmax(0,1fr) 20px;padding:14px 12px;gap:9px}#strategies .strategy-fold-name{font-size:16px}#strategies .strategy-fold-body{padding:0 12px 15px}#strategies .genre-fold-summary{grid-template-columns:34px minmax(0,1fr) 20px;padding:12px;gap:8px}#strategies .genre-fold-body{padding:0 12px 12px}.communiquer-fold-summary{padding:15px}.communiquer-fold-body{padding:0 15px 18px}}
+
 </style>
 </head>
 <body><div class="wrap"><header class="top"><a class="logo" href="../">← Compréhension orale</a><a class="back" href="../../index.html">Accueil ↗</a></header><main><a class="co-sibling" href="../comprendre/">Exercices de compréhension orale →</a><details id="strategies" class="strategies-entry" open>
 <summary class="card strategies-summary"><div class="strategies-summary-text"><h3>Stratégies d’écoute</h3><p>Anticiper · Structurer · Sélectionner</p></div><span class="action strategies-entry-toggle" aria-hidden="true"></span></summary>
 <article class="strategy-overview" aria-labelledby="strategy-title">
 <header class="strategy-overview-head"><span class="type-label">Compréhension orale</span><h3 id="strategy-title">Écouter de manière stratégique</h3></header>
-<div class="strategy-step"><span class="strategy-number" aria-hidden="true">01</span><div class="strategy-step-content">
-<p class="strategy-phase">Avant l’écoute</p><h4>Anticiper — Préparer une écoute active</h4>
+<details id="anticiper" class="strategy-step strategy-fold"><summary class="strategy-fold-summary"><span class="strategy-number" aria-hidden="true">01</span><span class="strategy-fold-title"><span class="strategy-phase">Avant l’écoute</span><span class="strategy-fold-name">Anticiper — Préparer une écoute active</span></span><span class="fold-toggle" aria-hidden="true"></span></summary><div class="strategy-step-content strategy-fold-body">
 <p>Lire les questions, mobiliser ses connaissances et son vocabulaire passif, anticiper la prononciation des noms propres. Formuler des hypothèses sur le thème, le contenu et les prises de position.</p>
 <a class="strategy-practice-link" href="../DELF-B2/044/strategies/"><span>Anticiper et formuler des hypothèses <small>· Piste 044</small></span><span> S’entraîner →</span></a><a class="strategy-practice-link water-crosslink" href="#eau-virtuelle"><span>Anticiper les marqueurs discursifs <small>· CA Piste 16</small></span><span>S’entraîner →</span></a>
-</div></div>
-<div class="strategy-step"><span class="strategy-number" aria-hidden="true">02</span><div class="strategy-step-content">
-<p class="strategy-phase">Dès le début et tout au long de l’écoute</p><h4>Structurer — Reconnaître les schémas discursifs</h4>
+</div></details>
+<details id="structurer" class="strategy-step strategy-fold"><summary class="strategy-fold-summary"><span class="strategy-number" aria-hidden="true">02</span><span class="strategy-fold-title"><span class="strategy-phase">Dès le début et tout au long de l’écoute</span><span class="strategy-fold-name">Structurer — Reconnaître les schémas discursifs</span></span><span class="fold-toggle" aria-hidden="true"></span></summary><div class="strategy-step-content strategy-fold-body">
 <p>Repérez les étapes du discours et les indices qui les relient, selon le genre du document.</p>
 <div id="genre-repertoire" class="genre-repertoire"><h5>Les genres du discours oral <small>· B2 听力文本体裁图谱</small></h5>
-<section id="interview-strategy" class="genre-map-card dialogal"><header class="genre-map-heading"><span class="genre-map-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a5.5 5.5 0 0 1-5.5 5.5H12l-4 3v-3a5.5 5.5 0 0 1-5-5.5V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h6>Discours dialogal<span class="genre-title-zh"> · 对话型话语</span></h6><p>Repérer l’alternance des tours de parole.</p><p class="genre-map-hint">通过话轮交替识别结构</p></div></header><details class="strategy-inline"><summary class="strategy-practice-link genre-active"><span><strong>L’interview</strong><span class="genre-zh"> — 访谈</span><small class="genre-pistes">Pistes 043 · 044 · 045</small></span><span class="strategy-toggle genre-action">S’entraîner</span></summary><div class="strategy-body"><p class="strategy-schema-label">Structure prototypique d’une ouverture d’interview</p>
+<details id="interview-strategy" class="genre-map-card dialogal genre-fold"><summary class="genre-map-heading genre-fold-summary"><span class="genre-map-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a5.5 5.5 0 0 1-5.5 5.5H12l-4 3v-3a5.5 5.5 0 0 1-5-5.5V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h6>Discours dialogal<span class="genre-title-zh"> · 对话型话语</span></h6><p>Repérer l’alternance des tours de parole.</p><p class="genre-map-hint">通过话轮交替识别结构</p></div><span class="fold-toggle" aria-hidden="true"></span></summary><div class="genre-fold-body"><details class="strategy-inline"><summary class="strategy-practice-link genre-active"><span><strong>L’interview</strong><span class="genre-zh"> — 访谈</span><small class="genre-pistes">Pistes 043 · 044 · 045</small></span><span class="strategy-toggle genre-action">S’entraîner</span></summary><div class="strategy-body"><p class="strategy-schema-label">Structure prototypique d’une ouverture d’interview</p>
 <div class="strategy-schema" aria-label="Schéma type"><span>Introduction du sujet</span><b aria-hidden="true">→</b><span>Présentation de l’invité</span><b aria-hidden="true">→</b><span>Expertise / ouvrage</span><b aria-hidden="true">→</b><span>Première question</span></div>
 <div class="strategy-cues"><span>J’ai le plaisir de recevoir…</span><span>Vous êtes l’auteur de…</span><span>Nom + profession / fonction</span></div>
 <p class="strategy-instruction">Écoutez le début de chaque interview. Identifiez l’invité et précisez sa profession, sa fonction ou son ouvrage.</p>
@@ -287,8 +315,8 @@ a:focus-visible{outline-color:#f59e0b}
 <input id="notes-045" type="text" autocomplete="off" placeholder="Nom · profession / fonction / ouvrage">
 <details><summary>Vérifier</summary><p>Guillaume Pitron — journaliste et auteur de <i>L’Enfer numérique, voyage au bout d’un like</i>.</p><small>Indice : nom + profession + auteur de…</small></details>
 </section>
-<p class="strategy-source">Source : <a href="https://inspire.hachettefle.fr/inspire-4_livre-de-l-eleve_fr.html" target="_blank" rel="noopener">Inspire 4 · Hachette FLE</a>. Durées indicatives.</p></div></details><ul class="genre-list"><li>Le débat<span class="genre-zh"> — 辩论</span></li><li>La table ronde<span class="genre-zh"> — 圆桌讨论</span></li><li>La conversation<span class="genre-zh"> — 对话</span></li></ul></section>
-<section id="chronique-strategy" class="genre-map-card monologal"><header class="genre-map-heading"><span class="genre-map-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="13" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V22M8.5 22h7"/></svg></span><div><h6>Discours monologal<span class="genre-title-zh"> · 独白型话语</span></h6><p>Suivre les marqueurs discursifs et les articulations logiques.</p><p class="genre-map-hint">通过话语标记语和逻辑衔接识别结构</p></div></header><details class="chronique-practice"><summary class="strategy-practice-link genre-active"><span><strong>La chronique</strong><span class="genre-zh"> — 专栏评述</span><small class="genre-pistes">Pistes 026 · 027</small></span><span class="chronique-toggle genre-action">S’entraîner</span></summary>
+<p class="strategy-source">Source : <a href="https://inspire.hachettefle.fr/inspire-4_livre-de-l-eleve_fr.html" target="_blank" rel="noopener">Inspire 4 · Hachette FLE</a>. Durées indicatives.</p></div></details><ul class="genre-list"><li>Le débat<span class="genre-zh"> — 辩论</span></li><li>La table ronde<span class="genre-zh"> — 圆桌讨论</span></li><li>La conversation<span class="genre-zh"> — 对话</span></li></ul></div></details>
+<details id="chronique-strategy" class="genre-map-card monologal genre-fold"><summary class="genre-map-heading genre-fold-summary"><span class="genre-map-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="13" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V22M8.5 22h7"/></svg></span><div><h6>Discours monologal<span class="genre-title-zh"> · 独白型话语</span></h6><p>Suivre les marqueurs discursifs et les articulations logiques.</p><p class="genre-map-hint">通过话语标记语和逻辑衔接识别结构</p></div><span class="fold-toggle" aria-hidden="true"></span></summary><div class="genre-fold-body"><details class="chronique-practice"><summary class="strategy-practice-link genre-active"><span><strong>La chronique</strong><span class="genre-zh"> — 专栏评述</span><small class="genre-pistes">Pistes 026 · 027</small></span><span class="chronique-toggle genre-action">S’entraîner</span></summary>
 <div class="chronique-body"><p class="genre-intro">Suivez le fil du chroniqueur : repérez les changements de thème, les connecteurs, les pauses et l’intonation.</p>
 
 <p class="chronique-instruction"><strong>1. Écoutez et repérez.</strong> Où le discours change-t-il de direction ? Notez les mots qui signalent chaque étape.</p>
@@ -319,8 +347,8 @@ a:focus-visible{outline-color:#f59e0b}
 <div class="chronique-synthesis"><h6>Lexique thématique</h6><div class="water-lex"><span>l’eau virtuelle — 虚拟水</span><span>l’empreinte eau — 水足迹</span><span>les ressources en eau — 水资源</span><span>la consommation d’eau — 用水量；水资源消耗</span><span>la production alimentaire — 食品生产</span><span>importer des produits alimentaires — 进口食品</span><span>la prise de conscience — 意识的形成；认识到</span><span>prendre en compte — 将……纳入考虑</span><span>l’eau dissimulée — 隐藏的水资源消耗</span></div></div>
 <p class="strategy-source"><a href="https://inspire.hachettefle.fr/ressources/INSP4_CA_PDF/corriges_transcriptions.pdf#page=39" target="_blank" rel="noopener">Lire la transcription officielle · p. 39 ↗</a></p></details>
 <p class="strategy-source">Source : Inspire 4, Cahier d’activités, U3 L10, piste 16 ; Corrigés et transcriptions, p. 39. Les chiffres sont ceux de la chronique.</p>
-</div></details><ul class="genre-list"><li>L’exposé<span class="genre-zh"> — 专题陈述</span></li><li>La conférence<span class="genre-zh"> — 讲座</span></li><li>Le discours<span class="genre-zh"> — 演讲</span></li><li>Le témoignage<span class="genre-zh"> — 个人讲述</span></li></ul></section>
-<section id="reportage-strategy" class="genre-map-card composite"><header class="genre-map-heading"><span class="genre-map-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><div><h6>Discours composite<span class="genre-title-zh"> · 复合型话语</span></h6><p>Identifier les voix, les locuteurs et la fonction des séquences.</p><p class="genre-map-hint">通过声音切换、发言者身份和语段功能识别结构</p></div></header><details class="chronique-practice"><summary class="strategy-practice-link genre-active"><span><strong>Le reportage</strong><span class="genre-zh"> — 新闻报道</span><small class="genre-pistes">Piste 046</small></span><span class="chronique-toggle genre-action">S’entraîner</span></summary>
+</div></details><ul class="genre-list"><li>L’exposé<span class="genre-zh"> — 专题陈述</span></li><li>La conférence<span class="genre-zh"> — 讲座</span></li><li>Le discours<span class="genre-zh"> — 演讲</span></li><li>Le témoignage<span class="genre-zh"> — 个人讲述</span></li></ul></div></details>
+<details id="reportage-strategy" class="genre-map-card composite genre-fold"><summary class="genre-map-heading genre-fold-summary"><span class="genre-map-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><div><h6>Discours composite<span class="genre-title-zh"> · 复合型话语</span></h6><p>Identifier les voix, les locuteurs et la fonction des séquences.</p><p class="genre-map-hint">通过声音切换、发言者身份和语段功能识别结构</p></div><span class="fold-toggle" aria-hidden="true"></span></summary><div class="genre-fold-body"><details class="chronique-practice"><summary class="strategy-practice-link genre-active"><span><strong>Le reportage</strong><span class="genre-zh"> — 新闻报道</span><small class="genre-pistes">Piste 046</small></span><span class="chronique-toggle genre-action">S’entraîner</span></summary>
 <div class="chronique-body"><p class="genre-intro">Repérez les voix : qui parle, de quoi et dans quel but ?</p>
 
 <section class="chronique-track">
@@ -355,21 +383,19 @@ a:focus-visible{outline-color:#f59e0b}
 </details>
 <div class="chronique-synthesis"><h6>En cas de difficulté</h6><p>Recentrez-vous sur le journaliste. Son introduction et ses questions permettent de suivre le sujet, même si certains passages des témoignages vous échappent.</p></div>
 <p class="strategy-source">Source : Inspire 4, U3 L10, p. 48, piste 046 ; transcription, p. 9 · <a href="https://inspire.hachettefle.fr/inspire-4_livre-de-l-eleve_fr.html" target="_blank" rel="noopener">Hachette FLE</a>.</p>
-</div></details><ul class="genre-list"><li>Le micro-trottoir<span class="genre-zh"> — 街头随机采访</span></li><li>Le documentaire<span class="genre-zh"> — 纪实节目</span></li><li>Le bulletin d’information<span class="genre-zh"> — 新闻简报（也可采用独白形式）</span></li></ul></section>
+</div></details><ul class="genre-list"><li>Le micro-trottoir<span class="genre-zh"> — 街头随机采访</span></li><li>Le documentaire<span class="genre-zh"> — 纪实节目</span></li><li>Le bulletin d’information<span class="genre-zh"> — 新闻简报（也可采用独白形式）</span></li></ul></div></details>
 <p class="genre-map-note">Classement pédagogique : un même genre peut combiner plusieurs formes d’organisation du discours.<br>教学分类，同一体裁可能采用不同的话语组织形式。</p></div>
-</div></div>
-<div class="strategy-step"><span class="strategy-number" aria-hidden="true">03</span><div class="strategy-step-content">
-<p class="strategy-phase">Pendant l’écoute · En cas de difficulté</p><h4>Sélectionner — Se recentrer sur le journaliste</h4>
+</div></details>
+<details id="selectionner" class="strategy-step strategy-fold"><summary class="strategy-fold-summary"><span class="strategy-number" aria-hidden="true">03</span><span class="strategy-fold-title"><span class="strategy-phase">Pendant l’écoute · En cas de difficulté</span><span class="strategy-fold-name">Sélectionner — Se recentrer sur le journaliste</span></span><span class="fold-toggle" aria-hidden="true"></span></summary><div class="strategy-step-content strategy-fold-body">
 <p>Si vous perdez le fil du discours de l’invité, écoutez en priorité le journaliste.</p>
 <div class="strategy-keywords"><span>Introduction</span><span>Questions / relances</span><span>Reformulations / synthèses</span></div>
 <p class="strategy-note">Ces interventions vous aident à retrouver le fil de l’interview. Une question donne des indices, pas nécessairement la réponse.</p>
-</div></div>
+</div></details>
 <footer class="strategy-overview-foot">Tout au long de l’écoute : vérifier et ajuster ses hypothèses.</footer>
 </article>
 </details>
 
-<section class="communiquer" id="communiquer" aria-labelledby="communiquer-title">
-  <div class="communiquer-head"><span class="type-label">Communiquer · Unité 3 · Leçon 9 · Activité 9</span><h2 id="communiquer-title">Dénoncer la pollution numérique</h2></div>
+<details class="communiquer communiquer-fold" id="communiquer" aria-labelledby="communiquer-title"><summary class="communiquer-fold-summary"><div class="communiquer-head"><span class="type-label">Communiquer · Unité 3 · Leçon 9 · Activité 9</span><h2 id="communiquer-title">Dénoncer la pollution numérique</h2></div><span class="fold-toggle" aria-hidden="true"></span></summary><div class="communiquer-fold-body">
   <p class="communiquer-consigne">Vous décidez de dénoncer la pollution numérique. Vous diffusez une photo sur un réseau social et vous la commentez.</p>
   <div class="communiquer-grid">
     <figure class="communiquer-example">
@@ -394,7 +420,7 @@ a:focus-visible{outline-color:#f59e0b}
     <button id="communiquer-edit" type="button">Modifier</button>
   </div>
   <p class="communiquer-local">Simulation en classe : aucune publication en ligne, aucun envoi de photo.</p>
-</section>
+</div></details>
 </main><footer class="foot">© 《高级法语综合课》 · Compréhension orale</footer></div><script>
 (()=>{
 'use strict';
@@ -445,7 +471,9 @@ panels.forEach(panel=>panel.addEventListener('toggle',()=>{if(!panel.open)panel.
    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
    if(!id)return;
    const target=document.getElementById(id);
-   if(!target||!entry.contains(target))return;
+   if(!target)return;
+   if(target.id==='communiquer'){target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));return;}
+   if(!entry.contains(target))return;
    entry.open=true;
    if(target.tagName==='DETAILS')target.open=true;
    if(['interview-strategy','chronique-strategy','reportage-strategy'].includes(id)){const practice=target.querySelector('.strategy-inline,.chronique-practice');if(practice)practice.open=true;}
@@ -454,6 +482,8 @@ panels.forEach(panel=>panel.addEventListener('toggle',()=>{if(!panel.open)panel.
  }
  revealLinkedStrategy();
  window.addEventListener('hashchange',revealLinkedStrategy);
+ entry.querySelectorAll('.strategy-fold,.genre-fold').forEach(panel=>panel.addEventListener('toggle',()=>{if(!panel.open)panel.querySelectorAll('audio').forEach(a=>a.pause());}));
+ entry.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)requestAnimationFrame(revealLinkedStrategy);});
 })();
 </script><script>
 /* A local classroom simulation; no upload, persistence or external posting. */
