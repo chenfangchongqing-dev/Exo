@@ -188,6 +188,35 @@ a:focus-visible{outline-color:#f59e0b}
 #strategies .genre-map-card .strategy-body,#strategies .genre-map-card .chronique-body{padding-top:12px}
 @media(max-width:610px){#strategies .genre-map-card{padding:12px}#strategies .genre-map-heading{gap:8px}#strategies .genre-map-icon{flex-basis:34px;width:34px;height:34px}#strategies .genre-map-icon svg{width:20px;height:20px}#strategies .genre-map-heading h6{font-size:15px}#strategies .genre-title-zh{font-size:12px}#strategies .genre-map-card .genre-active{gap:4px}}
 
+
+/* Follow-up production task, with the same compact course style. */
+.communiquer{margin:24px 0 0;padding:24px 26px;border:1px solid #e8c2b5;border-radius:20px;background:#fff;box-shadow:0 8px 25px rgba(71,51,22,.04);scroll-margin-top:20px}
+.communiquer-head .type-label{color:#b52921;margin-bottom:5px}
+.communiquer h2{font-size:clamp(23px,3vw,29px);line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}
+.communiquer-consigne{font-size:16px;margin:0 0 17px;line-height:1.6}
+.communiquer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.communiquer-example{margin:0;padding:15px;background:#fffafa;border:1px solid #f0ded6;border-radius:12px}
+.communiquer-example figcaption,.communiquer-editor h3{font-size:15px;font-weight:750;margin:0 0 10px}
+.communiquer-example img{display:block;width:100%;max-width:360px;height:auto;margin:auto;border:1px solid #e5e7eb;border-radius:6px}
+.communiquer-example small{display:block;margin-top:7px;color:#64748b;font-size:11px}
+.communiquer-editor{min-width:0}
+.communiquer-label{display:block;font-weight:750;font-size:13px;margin:10px 0 5px}
+.communiquer input[type=file]{display:block;width:100%;max-width:100%;font:inherit;font-size:13px;color:#64748b}
+.communiquer input[type=file]::file-selector-button{border:1px solid #e8c2b5;background:#fff0eb;border-radius:7px;color:#a12a21;padding:7px 10px;font-weight:700;margin-right:8px;cursor:pointer}
+.communiquer textarea{display:block;width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit;color:#0f172a;resize:vertical}
+.communiquer button{margin-top:12px;border:1px solid #e8c2b5;background:#fff0eb;color:#a12a21;border-radius:9px;padding:9px 13px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.communiquer button:hover{background:#fbe3db}
+.communiquer-feedback{margin:5px 0 0;font-size:13px;color:#a12a21}
+.communiquer-preview{margin:18px auto 0;max-width:600px;padding:15px;border:1px solid #e5e7eb;border-radius:12px;background:white}
+.communiquer-preview[hidden]{display:none}
+.communiquer-preview-head{display:flex;align-items:center;gap:9px;font-size:14px;margin-bottom:12px}
+.communiquer-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff0eb;color:#b52921;font-size:12px;font-weight:800}
+.communiquer-sim{margin-left:auto;color:#64748b;font-size:12px}
+.communiquer-preview img{display:block;max-height:430px;width:100%;object-fit:contain;background:#f8fafc;border-radius:8px}
+.communiquer-preview p{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0}
+.communiquer-local{font-size:12px;color:#64748b;margin:13px 0 0}
+@media(max-width:700px){.communiquer{padding:18px 15px}.communiquer-grid{grid-template-columns:1fr;gap:14px}}
+
 </style>
 </head>
 <body><div class="wrap"><header class="top"><a class="logo" href="../">← Compréhension orale</a><a class="back" href="../../index.html">Accueil ↗</a></header><main><a class="co-sibling" href="../comprendre/">Exercices de compréhension orale →</a><details id="strategies" class="strategies-entry" open>
@@ -297,7 +326,36 @@ a:focus-visible{outline-color:#f59e0b}
 </div></div>
 <footer class="strategy-overview-foot">Tout au long de l’écoute : vérifier et ajuster ses hypothèses.</footer>
 </article>
-</details></main><footer class="foot">© 《高级法语综合课》 · Compréhension orale</footer></div><script>
+</details>
+
+<section class="communiquer" id="communiquer" aria-labelledby="communiquer-title">
+  <div class="communiquer-head"><span class="type-label">Communiquer · Unité 3 · Leçon 9 · Activité 9</span><h2 id="communiquer-title">Dénoncer la pollution numérique</h2></div>
+  <p class="communiquer-consigne">Vous décidez de dénoncer la pollution numérique. Vous diffusez une photo sur un réseau social et vous la commentez.</p>
+  <div class="communiquer-grid">
+    <figure class="communiquer-example">
+      <figcaption>Exemple du manuel</figcaption>
+      <img src="./assets/pollution-numerique-exemple.webp" width="360" height="163" alt="Soyez au top de l’équipement le plus performant ! Une photo d’appareils électroniques barrée d’un trait rouge avec le mot STOP.">
+      <small>Inspire 4 · U3 L9</small>
+    </figure>
+    <div class="communiquer-editor">
+      <h3>Ma publication</h3>
+      <label for="communiquer-photo" class="communiquer-label">Choisir une photo</label>
+      <input type="file" id="communiquer-photo" accept="image/*">
+      <label for="communiquer-comment" class="communiquer-label">Votre commentaire</label>
+      <textarea id="communiquer-comment" rows="5" placeholder="Rédigez votre commentaire en français."></textarea>
+      <button type="button" id="communiquer-show">Voir ma publication →</button>
+      <p class="communiquer-feedback" id="communiquer-feedback" role="status"></p>
+    </div>
+  </div>
+  <div id="communiquer-preview" class="communiquer-preview" hidden>
+    <div class="communiquer-preview-head"><span class="communiquer-avatar" aria-hidden="true">EX</span><strong>Ma publication</strong><span class="communiquer-sim">Simulation</span></div>
+    <img id="communiquer-preview-image" alt="Photo choisie pour la publication">
+    <p id="communiquer-preview-text"></p>
+    <button id="communiquer-edit" type="button">Modifier</button>
+  </div>
+  <p class="communiquer-local">Simulation en classe : aucune publication en ligne, aucun envoi de photo.</p>
+</section>
+</main><footer class="foot">© 《高级法语综合课》 · Compréhension orale</footer></div><script>
 (()=>{
 'use strict';
 const items=[...document.querySelectorAll('#strategies .exercise')];
@@ -355,5 +413,27 @@ panels.forEach(panel=>panel.addEventListener('toggle',()=>{if(!panel.open)panel.
  }
  revealLinkedStrategy();
  window.addEventListener('hashchange',revealLinkedStrategy);
+})();
+</script><script>
+/* A local classroom simulation; no upload, persistence or external posting. */
+(()=>{
+ const photo=document.getElementById('communiquer-photo'),comment=document.getElementById('communiquer-comment'),preview=document.getElementById('communiquer-preview'),picture=document.getElementById('communiquer-preview-image'),feedback=document.getElementById('communiquer-feedback');
+ let url=null;
+ const sample='./assets/pollution-numerique-exemple.webp';
+ document.getElementById('communiquer-show').addEventListener('click',()=>{
+  const content=comment.value.trim();
+  if(!content){feedback.textContent='Écrivez d’abord votre commentaire.';comment.focus();return;}
+  const file=photo.files&&photo.files[0];
+  if(file&&!file.type.startsWith('image/')){feedback.textContent='Choisissez un fichier image.';return;}
+  if(url){URL.revokeObjectURL(url);url=null;}
+  if(file)url=URL.createObjectURL(file);
+  picture.src=url||sample;
+  picture.alt=file?'Photo choisie pour la publication':'Exemple du manuel : pollution numérique';
+  document.getElementById('communiquer-preview-text').textContent=content;
+  preview.hidden=false;feedback.textContent='';preview.scrollIntoView({block:'nearest',behavior:'smooth'});
+ });
+ document.getElementById('communiquer-edit').addEventListener('click',()=>{preview.hidden=true;comment.focus()});
+ picture.addEventListener('error',()=>{feedback.textContent='Cette image ne peut pas être affichée. Choisissez un autre fichier.';});
+ window.addEventListener('pagehide',()=>{if(url){URL.revokeObjectURL(url);url=null;}});
 })();
 </script></body></html>
