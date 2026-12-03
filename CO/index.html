@@ -99,6 +99,45 @@ a:focus-visible{outline-color:#f59e0b}
 #strategies .strategy-overview-foot{background:#fffbeb;padding:12px 26px;color:#92400e;font-size:13px;font-weight:700}
 @media(max-width:610px){#strategies .strategy-overview-head{padding:18px 16px}#strategies .strategy-step{grid-template-columns:29px minmax(0,1fr);padding:15px 12px;gap:9px}#strategies .strategy-number{width:28px;height:30px;font-size:12px}#strategies .strategy-step h4{font-size:16px}#strategies .strategy-overview-foot{padding:11px 15px}#strategies .strategy-schema{gap:4px}}
 
+
+/* Structurer: progressive repertoire by genre; preserve previous exercises. */
+#strategies .genre-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:12px 0 6px;font-weight:800;font-size:15px;color:#0f172a}
+#strategies .genre-heading small{font-weight:400;color:#64748b;font-size:12px}
+#strategies .genre-section{margin-top:16px;padding-top:12px;border-top:1px solid #e5e7eb}
+#strategies .genre-intro{margin:5px 0 10px;font-size:14px;color:#475569}
+#strategies .genre-future .genre-intro{margin-bottom:0}
+#strategies .chronique-practice>summary{list-style:none}
+#strategies .chronique-practice>summary::-webkit-details-marker{display:none}
+#strategies .chronique-toggle::after{content:"  ＋"}
+#strategies .chronique-practice[open] .chronique-toggle::after{content:"  −"}
+#strategies .chronique-body{padding-top:11px}
+#strategies .chronique-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#strategies .chronique-track{min-width:0;padding:14px;border:1px solid #e5e7eb;background:#fff;border-radius:12px}
+#strategies .chronique-meta{font-size:12px;font-weight:750;color:#b45309}
+#strategies .chronique-meta span{font-weight:400;color:#64748b}
+#strategies .chronique-body h6{font-size:15px;line-height:1.4;margin:5px 0 9px}
+#strategies .chronique-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:7px 0;color:#b45309;font-size:12px}
+#strategies .chronique-links a,#strategies .chronique-transcript{color:#b45309;font-size:12px;text-underline-offset:2px}
+#strategies .chronique-file{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;cursor:pointer;text-decoration:underline;color:#b45309}
+#strategies .chronique-file input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+#strategies .chronique-file:focus-within{outline:2px solid #f59e0b}
+#strategies .chronique-instruction,#strategies .chronique-prompt{font-size:14px;line-height:1.5;margin:10px 0}
+#strategies .chronique-body textarea{display:block;width:100%;min-height:70px;resize:vertical;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font:inherit;font-size:14px;padding:10px;margin-bottom:8px}
+#strategies .chronique-answer{margin-top:12px;border:1px solid #fde68a;border-radius:10px;background:#fff;padding:12px}
+#strategies .chronique-answer>summary{color:#b45309;font-size:14px;font-weight:750;cursor:pointer}
+#strategies .chronique-diagrams{margin-top:14px}
+#strategies .chronique-flow{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:3px}
+#strategies .chronique-node{display:flex;flex-direction:column;gap:3px;border:1px solid #fde68a;border-radius:9px;background:#fffbeb;padding:9px}
+#strategies .chronique-node strong{font-size:14px;color:#0f172a}
+#strategies .chronique-node span{font-size:12px;color:#475569;line-height:1.5}
+#strategies .chronique-arrow{font-size:16px;color:#b45309;line-height:1.2}
+#strategies .chronique-synthesis{margin-top:15px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;background:#f8fafc}
+#strategies .chronique-shared{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;font-weight:750;color:#334155}
+#strategies .chronique-shared span{background:#fff;padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px}
+#strategies .chronique-shared b{color:#b45309}
+#strategies .chronique-synthesis p{font-size:13px;color:#475569;margin:8px 0 0}
+@media(max-width:700px){#strategies .chronique-grid{grid-template-columns:1fr}#strategies .chronique-track{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -115,7 +154,9 @@ a:focus-visible{outline-color:#f59e0b}
 <a class="strategy-practice-link" href="./DELF-B2/044/strategies/"><span>Anticiper et formuler des hypothèses <small>· Piste 044</small></span><span> S’entraîner →</span></a>
 </div></div>
 <div class="strategy-step"><span class="strategy-number" aria-hidden="true">02</span><div class="strategy-step-content">
-<p class="strategy-phase">Dès le début de l’écoute</p><h4>Structurer — Reconnaître le schéma discursif</h4>
+<p class="strategy-phase">Dès le début et tout au long de l’écoute</p><h4>Structurer — Reconnaître les schémas discursifs</h4>
+<p>Repérez les étapes du discours et les indices qui les relient, selon le genre du document.</p>
+<div class="genre-heading"><span>01 · L’interview</span><small>Discours dialogal</small></div>
 <p class="strategy-schema-label">Structure prototypique d’une ouverture d’interview</p>
 <div class="strategy-schema" aria-label="Schéma type"><span>Introduction du sujet</span><b aria-hidden="true">→</b><span>Présentation de l’invité</span><b aria-hidden="true">→</b><span>Expertise / ouvrage</span><b aria-hidden="true">→</b><span>Première question</span></div>
 <details class="strategy-inline"><summary class="strategy-practice-link"><span>Qui est l’invité ? <small>· Pistes 043, 044, 045</small></span><span class="strategy-toggle">S’entraîner</span></summary><div class="strategy-body"><div class="strategy-cues"><span>J’ai le plaisir de recevoir…</span><span>Vous êtes l’auteur de…</span><span>Nom + profession / fonction</span></div>
@@ -148,6 +189,26 @@ a:focus-visible{outline-color:#f59e0b}
 <details><summary>Vérifier</summary><p>Guillaume Pitron — journaliste et auteur de <i>L’Enfer numérique, voyage au bout d’un like</i>.</p><small>Indice : nom + profession + auteur de…</small></details>
 </section>
 <p class="strategy-source">Source : <a href="https://inspire.hachettefle.fr/inspire-4_livre-de-l-eleve_fr.html" target="_blank" rel="noopener">Inspire 4 · Hachette FLE</a>. Durées indicatives.</p></div></details>
+
+<div id="chronique-strategy" class="genre-section">
+<div class="genre-heading"><span>02 · La chronique</span><small>Discours principalement monologal</small></div>
+<p class="genre-intro">Suivez le fil du chroniqueur : repérez les changements de thème, les connecteurs, les pauses et l’intonation.</p>
+<details class="chronique-practice"><summary class="strategy-practice-link"><span>Reconstruire le fil d’une chronique <small>· Pistes 026, 027</small></span><span class="chronique-toggle">S’entraîner</span></summary>
+<div class="chronique-body">
+<p class="chronique-instruction"><strong>1. Écoutez et repérez.</strong> Où le discours change-t-il de direction ? Notez les mots qui signalent chaque étape.</p>
+<div class="chronique-grid"><section class="chronique-track"><div class="chronique-meta">Piste 026 <span>· Jérôme Prod’homme · France Bleu</span></div><h6>On n’arrête pas l’histoire</h6><audio controls preload="none" aria-label="Piste 026" src="https://inspire.hachettefle.fr/ressources/INSP4_LE_AUDIO/INSP_4_LE_Piste026.mp3"></audio><div class="chronique-links"><a href="https://inspire.hachettefle.fr/dl.php?f=ressources%2FINSP4_LE_AUDIO%2FINSP_4_LE_Piste026.mp3" target="_blank" rel="noopener">Audio officiel ↗</a><label class="chronique-file">MP3 local<input type="file" accept="audio/*,.mp3" aria-label="Ouvrir un fichier audio local pour la piste 026"></label></div><p class="chronique-error status" role="status" hidden>Audio indisponible. Ouvrez le lien officiel ou choisissez le MP3 local.</p><p class="chronique-prompt">Comment le chroniqueur passe-t-il du passé au futur ?</p><label for="chronique-notes-026">Sujet · étapes · mots de transition · fin</label><textarea id="chronique-notes-026" rows="3" placeholder="Notez les indices dans l’ordre où vous les entendez."></textarea><a class="chronique-transcript" href="./U2/L6/" target="_blank" rel="noopener">Séance d’origine et transcription ↗</a></section><section class="chronique-track"><div class="chronique-meta">Piste 027 <span>· Géraldine Mosna-Savoye · France Culture</span></div><h6>Apologie de mon jogging</h6><audio controls preload="none" aria-label="Piste 027" src="https://inspire.hachettefle.fr/ressources/INSP4_LE_AUDIO/INSP_4_LE_Piste027.mp3"></audio><div class="chronique-links"><a href="https://inspire.hachettefle.fr/dl.php?f=ressources%2FINSP4_LE_AUDIO%2FINSP_4_LE_Piste027.mp3" target="_blank" rel="noopener">Audio officiel ↗</a><label class="chronique-file">MP3 local<input type="file" accept="audio/*,.mp3" aria-label="Ouvrir un fichier audio local pour la piste 027"></label></div><p class="chronique-error status" role="status" hidden>Audio indisponible. Ouvrez le lien officiel ou choisissez le MP3 local.</p><p class="chronique-prompt">Comment la chroniqueuse construit-elle puis dépasse-t-elle le paradoxe ?</p><label for="chronique-notes-027">Sujet · étapes · mots de transition · fin</label><textarea id="chronique-notes-027" rows="3" placeholder="Notez les indices dans l’ordre où vous les entendez."></textarea><a class="chronique-transcript" href="./U2/L7/" target="_blank" rel="noopener">Séance d’origine et transcription ↗</a></section></div>
+<p class="chronique-instruction"><strong>2. Comparez.</strong> Les deux chroniques suivent-elles la même logique ? Qu’ont-elles en commun ?</p>
+<label for="chronique-comparison">Votre observation</label><textarea id="chronique-comparison" rows="2" placeholder="Dans la piste 026… ; dans la piste 027…"></textarea>
+<details class="chronique-answer"><summary>Afficher les schémas et comparer</summary>
+<div class="chronique-grid chronique-diagrams">
+<div><h6>Piste 026 · Une progression temporelle et explicative</h6><div class="chronique-flow"><div class="chronique-node"><strong>Accroche et sujet</strong><span>L’évolution physique de l’être humain.</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Retour sur le passé</strong><span>Il y a plus de trois millions d’années…</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Évolution et explications</strong><span>Même sans compter par milliers d’années… / Des chercheurs attribuent…</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Projections</strong><span>Pour le futur… / Certains… D’autres…</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Chute humoristique</strong><span>Les adolescents du futur et leur chambre.</span></div></div></div>
+<div><h6>Piste 027 · Une progression argumentative et réflexive</h6><div class="chronique-flow"><div class="chronique-node"><strong>Accroche personnelle</strong><span>Aujourd’hui, j’aimerais vous parler…</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Description et interrogation</strong><span>Mais quand j’y pense… / Là est tout le paradoxe…</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Origine et opposition</strong><span>Le jogging est d’abord… / Pourtant…</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Remise en question</strong><span>Mais après tout…</span></div><span class="chronique-arrow" aria-hidden="true">↓</span><div class="chronique-node"><strong>Nouvelle interprétation et chute</strong><span>En fait… → Le réconfort ; redevenir quelqu’un aux yeux du monde.</span></div></div></div>
+</div>
+<div class="chronique-synthesis"><h6>Schéma général possible d’une chronique</h6><div class="chronique-shared"><span>Accroche / sujet</span><b aria-hidden="true">→</b><span>Développement organisé</span><b aria-hidden="true">→</b><span>Conclusion / chute</span></div><p>La progression peut être chronologique, explicative ou argumentative. La chronique peut aussi comporter de courts échanges : dans la piste 026, le fil principal reste celui du chroniqueur.</p></div>
+</details>
+<p class="strategy-source">Sources : Inspire 4, U2 L6–L7, pistes 026 et 027 · <a href="https://inspire.hachettefle.fr/inspire-4_livre-de-l-eleve_fr.html" target="_blank" rel="noopener">Hachette FLE</a>.</p>
+</div></details></div>
+<div class="genre-section genre-future"><div class="genre-heading"><span>03 · Le reportage</span><small>Discours souvent composite</small></div><p class="genre-intro">À explorer : narration du journaliste, témoignages et sons d’ambiance.</p></div>
 </div></div>
 <div class="strategy-step"><span class="strategy-number" aria-hidden="true">03</span><div class="strategy-step-content">
 <p class="strategy-phase">Pendant l’écoute · En cas de difficulté</p><h4>Sélectionner — Se recentrer sur le journaliste</h4>
@@ -199,5 +260,21 @@ items.forEach(section=>{
 const strategyDetails=document.querySelector('#strategies .strategy-inline');
 strategyDetails.addEventListener('toggle',()=>{if(!strategyDetails.open)items.forEach(section=>section.querySelector('audio').pause());});
 
+})();
+</script><script>
+/* Chronique: independent full-track playback, local file fallback. */
+(()=>{
+const section=document.querySelector('#chronique-strategy');
+if(!section)return;
+const all=[...document.querySelectorAll('#strategies audio')];
+const panel=section.querySelector('.chronique-practice');
+all.forEach(a=>a.addEventListener('play',()=>all.forEach(other=>{if(other!==a)other.pause()})));
+section.querySelectorAll('.chronique-track').forEach(track=>{
+ const a=track.querySelector('audio'),f=track.querySelector('input[type=file]'),status=track.querySelector('.chronique-error');let local=null;
+ a.addEventListener('error',()=>status.hidden=false);
+ a.addEventListener('loadedmetadata',()=>status.hidden=true);
+ f.addEventListener('change',()=>{if(!f.files||!f.files[0])return;a.pause();if(local)URL.revokeObjectURL(local);local=URL.createObjectURL(f.files[0]);a.src=local;a.load();status.hidden=true;});
+});
+panel.addEventListener('toggle',()=>{if(!panel.open)section.querySelectorAll('audio').forEach(a=>a.pause())});
 })();
 </script></body></html>
