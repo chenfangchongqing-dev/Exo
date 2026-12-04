@@ -44,12 +44,19 @@
   .teacher-entry a{color:inherit;text-decoration:none}
   .teacher-entry a:hover,.teacher-entry a:focus-visible{text-decoration:underline;color:#334155}
   footer{margin-top:22px;color:#64748b}
+
+  .hero-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .downloads-entry{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;color:#475569;background:#fff;border:1px solid #cbd5e1;border-radius:10px;text-decoration:none;padding:8px 12px;font-size:13px;font-weight:650;white-space:nowrap;transition:border-color .18s,background .18s}
+  .downloads-entry svg{width:17px;height:17px;flex:none}
+  .downloads-entry:hover{background:#f8fafc;border-color:#7897c1}
+  .downloads-entry:focus-visible{outline:3px solid #6e96e6;outline-offset:3px}
+  @media(max-width:560px){.hero-heading{gap:8px}.downloads-entry{padding:7px 10px;font-size:12px}}
 </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <h1>互动法语练习平台</h1>
+      <div class="hero-heading"><h1>互动法语练习平台</h1><a class="downloads-entry" href="./Telechargements/" aria-label="下载中心 · Téléchargements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>下载中心 <span lang="fr">· Téléchargements</span></span></a></div>
       <p>选择模块进入练习。支持在各模块中按单元建文件夹（U1…U9），并在目录页搜索/筛选。</p>
       <div class="grid">
         <a class="card" href="./Vocabulaire/"><span class="tag" style="--accent:#7897c1;--accent-text:#315e99"><span class="zh">词汇</span><span class="fr" lang="fr">Vocabulaire</span></span></a><a class="card" href="./Grammaire/"><span class="tag" style="--accent:#86ab90;--accent-text:#397752"><span class="zh">语法</span><span class="fr" lang="fr">Grammaire</span></span></a><a class="card" href="./CO/"><span class="tag" style="--accent:#d3a159;--accent-text:#a26516"><span class="zh">听力</span><span class="fr" lang="fr">Écouter et&nbsp;apprendre</span></span></a><a class="card" href="./CE/"><span class="tag" style="--accent:#a78ac5;--accent-text:#7854a0"><span class="zh">阅读</span><span class="fr" lang="fr">Lire et&nbsp;apprendre</span></span></a><a class="card" href="./PE/">
