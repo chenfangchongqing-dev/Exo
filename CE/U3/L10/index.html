@@ -44,6 +44,7 @@
 /* Build the final article from the learner's preceding responses. */
 .atelier-transfer-link{font:inherit;font-size:12px;font-weight:700;color:var(--accent);background:transparent;border:0;padding:3px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.atelier-transfer-link:disabled{opacity:.45;cursor:default}.atelier-assembly{border:1px solid var(--line);background:#fffaf7;border-radius:10px;padding:14px;margin:15px 0}.atelier-assembly-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.atelier-assembly-head h4{font-size:16px;margin:0}.atelier-assembly-intro{background:white;border:1px solid #e8d6cf;border-radius:8px;padding:10px 12px;margin:11px 0}.atelier-assembly-intro b{font-size:13px;color:var(--accent)}.atelier-assembled-title{font-size:16px;font-weight:750;margin:8px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}.atelier-assembled-intro{font-size:14px;line-height:1.6;margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}.atelier-part{border-top:1px solid #eadbd5;margin:13px 0 0;padding:2px 0 5px}.atelier-part .act-label{color:#66433b}.atelier-import-heading{color:var(--ink);font-weight:650;overflow-wrap:anywhere}.atelier-part .act-small{margin:2px 0 6px}.atelier-part textarea{background:white}.atelier-draft-head .act-label{margin:8px 0 0}#atelier-draft-sync{margin:3px 0 8px}#atelier-import-intro{margin:4px 0 8px}
 @media(max-width:650px){.atelier-assembly{padding:10px}.atelier-assembly-head{align-items:flex-start}.atelier-part .act-small{font-size:12px}}
+.atelier-sync-conflict{color:#9b4033!important;font-weight:650}
 </style></head>
 <body><main class="wrap"><header class="nav"><a href="../../lecture-guidee/U3/">← Lecture guidée · Unité 3</a><a href="../../../">Accueil ↗</a></header><section class="hero"><p class="kicker">Unité 3 · Leçon 10 · Doc. 4</p><h1>Alerter le public sur un risque</h1></section>
 <div class="controls" aria-label="Annotations"><div class="filters"><button class="filter" type="button" data-filter="all" aria-pressed="true">Toutes</button><button class="filter" type="button" data-filter="lex" aria-pressed="false"><span class="dot"></span>Lexique</button><button class="filter" type="button" data-filter="gram" aria-pressed="false"><span class="dot gram"></span>Grammaire</button><button class="filter" type="button" data-filter="disc" aria-pressed="false"><span class="dot disc"></span>Organisation du discours</button></div><div class="tools"><button class="tool" id="clean" type="button" aria-pressed="false">Sans bulles</button><button class="tool" id="smaller" type="button" aria-label="Réduire la taille du texte">A−</button><button class="tool" id="larger" type="button" aria-label="Agrandir le texte">A+</button></div></div>
@@ -74,12 +75,12 @@
 <section class="atelier-step" data-step="2" id="atelier-step-2"><header class="atelier-step-head"><span class="atelier-num">02</span><div><h3>Construire une chaîne logique</h3><p>b. Listez les conséquences actuelles de l’inaction politique sur votre cause.</p></div><span class="atelier-status" data-step-status></span></header><div class="atelier-chain-guide"><span>Constat</span><i>→</i><span>Action insuffisante</span><i>→</i><span>Conséquences</span></div><details class="atelier-hint"><summary>Des questions pour trouver vos idées</summary><ol id="atelier-ideas"></ol></details><label class="act-label" for="ag-constat">Quel est le problème observé ?</label><textarea id="ag-constat" data-field rows="2" placeholder="Votre réponse en français…"></textarea><label class="act-label" for="ag-inaction">Quelle action fait défaut ? Qui pourrait agir ?</label><textarea id="ag-inaction" data-field rows="2" placeholder="Votre réponse en français…"></textarea><label class="act-label" for="ag-consequences">Quelles sont les conséquences actuelles ? Expliquez les liens.</label><textarea id="ag-consequences" data-field rows="3" placeholder="Votre réponse en français…"></textarea><div class="act-actions"><button type="button" class="act-btn" data-reveal="2" aria-expanded="false" aria-controls="atelier-ref-2" disabled>Comparer avec une chaîne logique</button><a class="act-btn primary" data-next="3" href="#atelier-step-3">Étape suivante →</a></div><div class="act-feedback atelier-ref" id="atelier-ref-2" hidden><p class="corrige-label">Proposition de référence · À comparer avec votre réponse</p><div id="atelier-logic" class="atelier-logic"></div></div></section>
 <section class="atelier-step" data-step="3" id="atelier-step-3"><header class="atelier-step-head"><span class="atelier-num">03</span><div><h3>Exprimer des regrets, avertir et proposer</h3><p>c. Exprimez des regrets et mettez en garde sur les risques futurs.</p></div><span class="atelier-status" data-step-status></span></header><p class="atelier-help">Choisissez une structure en fonction de votre intention. Les pistes lexicales vous aident à formuler votre propre phrase.</p><div class="atelier-si"><div class="atelier-si-item"><b>Regret · Le passé et ses conséquences présentes</b><span class="grammar-pattern">Si + plus-que-parfait → conditionnel présent</span><p class="atelier-topic-hint" id="atelier-si-hint0"></p><label class="act-label" for="ag-regret">Si…</label><textarea id="ag-regret" data-field rows="2" placeholder="Votre réponse en français…"></textarea></div><div class="atelier-si-item"><b>Avertissement · Un risque futur</b><span class="grammar-pattern">Si + présent → futur simple / futur proche</span><p class="atelier-topic-hint" id="atelier-si-hint1"></p><label class="act-label" for="ag-risk">Si…</label><textarea id="ag-risk" data-field rows="2" placeholder="Votre réponse en français…"></textarea></div><div class="atelier-si-item"><b>Solution · Une action possible et ses effets</b><span class="grammar-pattern">Si + imparfait → conditionnel présent</span><p class="atelier-topic-hint" id="atelier-si-hint2"></p><label class="act-label" for="ag-solution">Si…</label><textarea id="ag-solution" data-field rows="2" placeholder="Votre réponse en français…"></textarea></div></div><p class="act-small"><a href="../../../Grammaire/U3/emplois-de-si.html#reperes">Les emplois de si ↗</a> · <a href="../../../CO/U3/L10/#hypothese-ex6">Exercice 6 ↗</a></p><div class="act-actions"><button type="button" class="act-btn" data-reveal="3" aria-expanded="false" aria-controls="atelier-ref-3" disabled>Comparer avec les phrases de référence</button><a class="act-btn primary" data-next="4" href="#atelier-step-4">Étape suivante →</a></div><div class="act-feedback atelier-ref" id="atelier-ref-3" hidden><p class="corrige-label">Proposition de référence · À comparer avec votre réponse</p><div class="atelier-si-results" id="atelier-si-results"></div></div></section>
 <section class="atelier-step" data-step="4" id="atelier-step-4"><header class="atelier-step-head"><span class="atelier-num">04</span><div><h3>Organiser les idées</h3><p>d. Rédigez un titre, une introduction et trois intertitres.</p></div><span class="atelier-status" data-step-status></span></header><div class="atelier-plan-guide"><div><b>Introduction</b><span>Présenter le problème et attirer l’attention.</span></div><div><b>Partie 1</b><span>Constat et conséquences.</span></div><div><b>Partie 2</b><span>Regrets et risques futurs.</span></div><div><b>Partie 3</b><span>Solutions et effets attendus.</span></div></div><label class="act-label" for="ag-title">Titre de l’article</label><textarea id="ag-title" data-field rows="2" placeholder="Votre réponse en français…"></textarea><label class="act-label" for="ag-intro">Introduction</label><p class="act-small">Votre constat est repris ici. Développez-le pour introduire le sujet.</p><textarea id="ag-intro" data-field rows="3" placeholder="Votre constat sera repris ici…"></textarea><button type="button" id="atelier-import-intro" class="atelier-transfer-link" disabled>Reprendre mon constat</button><label class="act-label" for="ag-plan">Vos trois ou quatre intertitres (un par ligne)</label><textarea id="ag-plan" data-field rows="4" placeholder="Votre réponse en français…"></textarea><div class="act-actions"><button type="button" class="act-btn" data-reveal="4" aria-expanded="false" aria-controls="atelier-ref-4" disabled>Comparer avec une proposition de plan</button><a class="act-btn primary" data-next="5" href="#atelier-step-5">Étape suivante →</a></div><div class="act-feedback atelier-ref" id="atelier-ref-4" hidden><p class="corrige-label">Proposition de référence · À comparer avec votre réponse</p><div id="atelier-plan-ref"></div></div></section>
-<section class="atelier-step" data-step="5" id="atelier-step-5"><header class="atelier-step-head"><span class="atelier-num">05</span><div><h3>Rédiger, relire et améliorer</h3><p>e–f. Répartissez les parties du développement, puis relisez l’article ensemble.</p></div><span class="atelier-status" data-step-status></span></header><details class="atelier-hint atelier-lex"><summary>Boîte à outils · Ressources linguistiques</summary><div id="atelier-words"></div><div class="atelier-common"><b>Faire le lien entre les idées</b><p>entraîner… · contribuer à… · ce qui… · loin d’être négligeable · il ne s’agit pas de… mais de… · tout en… · concilier… et…</p></div></details><details class="atelier-hint"><summary>Mes idées préparées</summary><div id="atelier-my-plan"></div></details><div class="atelier-assembly" id="atelier-assembly"><div class="atelier-assembly-head"><h4>De mes idées à mon article</h4><button type="button" class="atelier-transfer-link" id="atelier-import-parts">Réimporter mes idées</button></div><p class="act-small">Vos réponses des étapes précédentes sont reprises automatiquement. Reliez les idées et enrichissez chaque partie.</p><div class="atelier-assembly-intro"><div class="atelier-assembly-head"><b>Titre et introduction</b><a href="#atelier-step-4" class="atelier-transfer-link">Modifier à l’étape 4 ↑</a></div><p id="atelier-assembled-title" class="atelier-assembled-title"></p><p id="atelier-assembled-intro" class="atelier-assembled-intro"></p></div>
+<section class="atelier-step" data-step="5" id="atelier-step-5"><header class="atelier-step-head"><span class="atelier-num">05</span><div><h3>Rédiger, relire et améliorer</h3><p>e–f. Répartissez les parties du développement, puis relisez l’article ensemble.</p></div><span class="atelier-status" data-step-status></span></header><details class="atelier-hint atelier-lex"><summary>Boîte à outils · Ressources linguistiques</summary><div id="atelier-words"></div><div class="atelier-common"><b>Faire le lien entre les idées</b><p>entraîner… · contribuer à… · ce qui… · loin d’être négligeable · il ne s’agit pas de… mais de… · tout en… · concilier… et…</p></div></details><details class="atelier-hint"><summary>Mes idées préparées</summary><div id="atelier-my-plan"></div></details><div class="atelier-assembly" id="atelier-assembly"><div class="atelier-assembly-head"><h4>De mes idées à mon article</h4><button type="button" class="atelier-transfer-link" id="atelier-import-parts">Réimporter mes idées</button></div><p class="act-small">Vos réponses sont reprises automatiquement. Modifiez les parties ci-dessous : votre article complet se met à jour.</p><div class="atelier-assembly-intro"><div class="atelier-assembly-head"><b>Titre et introduction</b><a href="#atelier-step-4" class="atelier-transfer-link">Modifier à l’étape 4 ↑</a></div><p id="atelier-assembled-title" class="atelier-assembled-title"></p><p id="atelier-assembled-intro" class="atelier-assembled-intro"></p></div>
 <div class="atelier-part"><label class="act-label" for="ag-part1">Partie 1 <span id="atelier-heading-1" class="atelier-import-heading"></span></label><p class="act-small">Action insuffisante et conséquences actuelles · étapes 2 et 4</p><textarea id="ag-part1" data-field rows="4" placeholder="Vos idées sur l’action insuffisante et les conséquences seront reprises ici…"></textarea></div>
 <div class="atelier-part"><label class="act-label" for="ag-part2">Partie 2 <span id="atelier-heading-2" class="atelier-import-heading"></span></label><p class="act-small">Regret et avertissement · étape 3</p><textarea id="ag-part2" data-field rows="4" placeholder="Vos phrases de regret et d’avertissement seront reprises ici…"></textarea></div>
 <div class="atelier-part"><label class="act-label" for="ag-part3">Partie 3 <span id="atelier-heading-3" class="atelier-import-heading"></span></label><p class="act-small">Solutions et effets attendus · étape 3</p><textarea id="ag-part3" data-field rows="4" placeholder="Votre proposition de solution sera reprise ici…"></textarea></div>
 <div class="atelier-part" id="atelier-part4" hidden><label class="act-label" for="ag-part4">Partie 4 <span id="atelier-heading-4" class="atelier-import-heading"></span></label><textarea id="ag-part4" data-field rows="4" placeholder="Développez votre quatrième idée…"></textarea></div><p class="act-small" id="atelier-plan-overflow" hidden>Le plan contient plus de quatre intertitres. Les quatre premiers sont repris ; les autres restent dans votre plan.</p></div>
-<div class="atelier-assembly-head atelier-draft-head"><label class="act-label" for="ag-draft">Mon article complet</label><button type="button" id="atelier-reassemble" class="atelier-transfer-link" disabled>Réassembler le brouillon</button></div><p class="act-small" id="atelier-draft-sync" aria-live="polite">Votre titre, votre introduction, vos intertitres et vos paragraphes sont assemblés automatiquement.</p><textarea id="ag-draft" data-field rows="14" placeholder="Votre article se construit à partir de vos propres réponses…"></textarea><p id="atelier-word-count" class="act-small" aria-live="polite">0 mot</p><label class="act-label" for="ag-review">Notez les améliorations proposées après la relecture.</label><textarea id="ag-review" data-field rows="3" placeholder="Votre réponse en français…"></textarea><div class="act-actions"><button type="button" id="article-check" class="act-btn" disabled>Relire et vérifier →</button><button type="button" id="article-download" class="act-btn primary" disabled>Télécharger mon brouillon ↓</button></div><div class="act-feedback" id="article-feedback" hidden><p class="corrige-label">Auto-évaluation · Cochez après relecture</p><label class="review-row"><input type="checkbox" data-review="0"> Le problème et l’action insuffisante sont clairement identifiés.</label><label class="review-row"><input type="checkbox" data-review="1"> Les conséquences sont reliées aux causes par un raisonnement explicite.</label><label class="review-row"><input type="checkbox" data-review="2"> Les regrets et les risques futurs sont distingués.</label><label class="review-row"><input type="checkbox" data-review="3"> Les solutions proposées répondent au problème et leurs effets sont expliqués.</label><label class="review-row"><input type="checkbox" data-review="4"> Le titre, l’introduction et les intertitres organisent l’article.</label><label class="review-row"><input type="checkbox" data-review="5"> Les faits du scénario sont respectés ; aucune donnée ni accusation réelle n’a été inventée.</label></div><p class="act-small">Partagez votre article sur le groupe de la classe et échangez.</p><div class="act-actions"><button type="button" class="act-btn" data-reveal="5" aria-expanded="false" aria-controls="atelier-ref-5" disabled>Lire un exemple d’article complet</button></div><div class="act-feedback atelier-ref" id="atelier-ref-5" hidden><p class="corrige-label">Proposition de référence · À comparer avec votre réponse</p><article class="atelier-model" id="atelier-model"></article></div></section>
+<div class="atelier-assembly-head atelier-draft-head"><label class="act-label" for="ag-draft">Mon article complet</label><button type="button" id="atelier-reassemble" class="atelier-transfer-link" disabled>Réassembler le brouillon</button></div><p class="act-small" id="atelier-draft-sync" aria-live="polite">Les modifications apportées aux parties ci-dessus sont automatiquement reprises dans votre article.</p><textarea id="ag-draft" data-field rows="14" placeholder="Votre article se construit à partir de vos propres réponses…"></textarea><p id="atelier-word-count" class="act-small" aria-live="polite">0 mot</p><label class="act-label" for="ag-review">Notez les améliorations proposées après la relecture.</label><textarea id="ag-review" data-field rows="3" placeholder="Votre réponse en français…"></textarea><div class="act-actions"><button type="button" id="article-check" class="act-btn" disabled>Relire et vérifier →</button><button type="button" id="article-download" class="act-btn primary" disabled>Télécharger mon brouillon ↓</button></div><div class="act-feedback" id="article-feedback" hidden><p class="corrige-label">Auto-évaluation · Cochez après relecture</p><label class="review-row"><input type="checkbox" data-review="0"> Le problème et l’action insuffisante sont clairement identifiés.</label><label class="review-row"><input type="checkbox" data-review="1"> Les conséquences sont reliées aux causes par un raisonnement explicite.</label><label class="review-row"><input type="checkbox" data-review="2"> Les regrets et les risques futurs sont distingués.</label><label class="review-row"><input type="checkbox" data-review="3"> Les solutions proposées répondent au problème et leurs effets sont expliqués.</label><label class="review-row"><input type="checkbox" data-review="4"> Le titre, l’introduction et les intertitres organisent l’article.</label><label class="review-row"><input type="checkbox" data-review="5"> Les faits du scénario sont respectés ; aucune donnée ni accusation réelle n’a été inventée.</label></div><p class="act-small">Partagez votre article sur le groupe de la classe et échangez.</p><div class="act-actions"><button type="button" class="act-btn" data-reveal="5" aria-expanded="false" aria-controls="atelier-ref-5" disabled>Lire un exemple d’article complet</button></div><div class="act-feedback atelier-ref" id="atelier-ref-5" hidden><p class="corrige-label">Proposition de référence · À comparer avec votre réponse</p><article class="atelier-model" id="atelier-model"></article></div></section>
 <p class="act-small">Vous pouvez changer de cause sans perdre vos réponses pendant cette visite. Téléchargez votre brouillon avant de quitter la page. Sans demande de révision à Idée, vos réponses restent dans cette page. Les retours d’Idée ne sont pas des notes ni une évaluation de votre enseignante.</p><div class="act-actions"><button type="button" class="act-btn" id="atelier-reset">Recommencer cette cause</button></div></div>
 <div class="writing-bridge"><a class="act-btn" href="../L12/">Poursuivre · Rédiger une pétition (Leçon 12) →</a> <a class="act-btn" href="../../../PE/parcours/argumenter-nuancer/">Argumenter et nuancer ↗</a></div></section><footer class="foot"><span>© 《高级法语综合课》 · Lecture guidée</span><a class="footer-link" href="../../../Grammaire/U3/emplois-de-si.html#reperes">Grammaire en contexte · Les emplois de si ↗</a></footer></main>
 <aside class="popup" id="popup" role="dialog" aria-label="Annotation" hidden><div class="popup-top"><span class="popup-category" id="category"></span><button class="popup-close" type="button" id="close" aria-label="Fermer">×</button></div><h3 id="title-note"></h3><p id="definition-note"></p><button class="help-button" id="toggle-zh" aria-expanded="false" type="button">＋ Aide en chinois</button><div class="translation" id="zh" lang="zh-CN" hidden></div><div class="example"><small>Exemple de réemploi</small><p id="example-fr"></p></div><div class="popup-nav"><button id="prev" type="button">← Précédent</button><span class="count" id="count"></span><button id="next" type="button">Suivant →</button></div></aside>
@@ -203,7 +204,7 @@ const scaffold={"light":{"constat":["Repérez le lieu, le moment et la fréquent
 const helpKeys=["constat","inaction","consequences","regret","risk","solution","title","intro","plan","draft"];
 let current=null;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
-function blank(){return {fields:{},revealed:{},checks:[],review:false,helps:{},ai:{},manual:{}}}
+function blank(){return {fields:{},revealed:{},checks:[],review:false,helps:{},ai:{},manual:{},assemblyBlocks:null}}
 function mem(){return state[current]||(state[current]=blank())}
 function save(){if(!current)return;const s=mem();inputs.forEach(x=>s.fields[x.id]=x.value);reviewChecks.forEach((x,i)=>s.checks[i]=x.checked);s.review=!$('article-feedback').hidden;}
 function fill(container,nodes){container.replaceChildren(...nodes)}
@@ -227,8 +228,7 @@ function substantive(value){
  return !nonanswers.has(n);
 }
 
-/* Reuse only student-authored content. A manually edited target never changes
-   until the learner explicitly requests reimport/reassembly. */
+/* Reuse only student-authored content. Sync edited sections to the complete article; preserve independent edits and ask before resolving a conflict. */
 const autoFields=['ag-intro','ag-part1','ag-part2','ag-part3','ag-draft'];
 const partFields=['ag-part1','ag-part2','ag-part3','ag-part4'];
 function assembleStudentFields(fields,manual){
@@ -240,28 +240,107 @@ function assembleStudentFields(fields,manual){
  seed('ag-part3',['ag-solution']);
  const titles=get('ag-plan').split(/\r?\n/).map(x=>x.trim()).filter(substantive);
  const showFourth=titles.length>=4||!!String(next['ag-part4']||'').trim();
- const blocks=[get('ag-title'),get('ag-intro')];
+ const blocks=[{key:'title',text:get('ag-title')},{key:'intro',text:get('ag-intro')}];
  partFields.slice(0,showFourth?4:3).forEach((id,i)=>{
   const heading=titles[i]||'',body=get(id);
-  if(heading||body)blocks.push([heading,body].filter(Boolean).join('\n'));
+  blocks.push({key:id,text:[heading,body].filter(Boolean).join('\n')});
  });
- const assembled=blocks.filter(Boolean).join('\n\n');
+ const activeBlocks=blocks.filter(x=>x.text);
+ const assembled=activeBlocks.map(x=>x.text).join('\n\n');
  if(!manual['ag-draft'])next['ag-draft']=assembled;
- return {fields:next,titles,showFourth,assembled,overflow:titles.length>4};
+ return {fields:next,titles,showFourth,assembled,blocks:activeBlocks,overflow:titles.length>4};
 }
+
+/* Merge only uniquely anchored, unchanged article blocks. If both versions
+   change the same block, leave the learner's final text intact. */
+function mergeArticleBlocks(previous,next,draft){
+ const join=blocks=>blocks.map(x=>x.text).join('\n\n');
+ const wanted=join(next);
+ if(draft===wanted)return {ok:true,text:draft};
+ if(!Array.isArray(previous))return {ok:false,text:draft};
+ const baseline=join(previous);
+ if(draft===baseline)return {ok:true,text:wanted};
+ const equal=previous.length===next.length&&previous.every((x,i)=>x.key===next[i].key&&x.text===next[i].text);
+ if(equal)return {ok:true,text:draft};
+ const fail=()=>({ok:false,text:draft});
+ const oldByKey=new Map(previous.map(b=>[b.key,b]));
+ const nextByKey=new Map(next.map(b=>[b.key,b]));
+ function locate(text,block){
+  if(!block)return -1;
+  let hit=-1,count=0,at=0;
+  while((at=text.indexOf(block,at))!==-1){
+   const end=at+block.length;
+   if((at===0||text.slice(at-2,at)==='\n\n')&&(end===text.length||text.slice(end,end+2)==='\n\n')){hit=at;count++;}
+   at+=1;
+  }
+  return count===1?hit:-1;
+ }
+ function distinct(list,block){return list.filter(x=>x.text===block).length===1;}
+ let result=draft;
+ // Replace or remove known old blocks. The entire operation is atomic on conflict.
+ for(const old of previous){
+  const updated=nextByKey.get(old.key);
+  if(updated?.text===old.text)continue;
+  if(!distinct(previous,old.text))return fail();
+  const at=locate(result,old.text);
+  if(at<0)return fail();
+  const end=at+old.text.length;
+  if(updated){
+   result=result.slice(0,at)+updated.text+result.slice(end);
+  }else if(result.slice(end,end+2)==='\n\n'){
+   result=result.slice(0,at)+result.slice(end+2);
+  }else if(at>=2&&result.slice(at-2,at)==='\n\n'){
+   result=result.slice(0,at-2)+result.slice(end);
+  }else result=result.slice(0,at)+result.slice(end);
+ }
+ // Insert newly populated sections beside a verified neighboring section.
+ const existing=new Set(next.filter(b=>oldByKey.has(b.key)).map(b=>b.key));
+ for(let i=0;i<next.length;i++){
+  const block=next[i];if(existing.has(block.key))continue;
+  let anchor=-1,after=false,anchorText='';
+  for(let j=i-1;j>=0;j--){
+   const candidate=next[j];if(!existing.has(candidate.key)||!distinct(next,candidate.text))continue;
+   const pos=locate(result,candidate.text);
+   if(pos>=0){anchor=pos;after=true;anchorText=candidate.text;break;}
+  }
+  if(anchor<0)for(let j=i+1;j<next.length;j++){
+   const candidate=next[j];if(!existing.has(candidate.key)||!distinct(next,candidate.text))continue;
+   const pos=locate(result,candidate.text);
+   if(pos>=0){anchor=pos;anchorText=candidate.text;break;}
+  }
+  if(anchor<0||locate(result,block.text)>=0)return fail();
+  if(after){const end=anchor+anchorText.length;result=result.slice(0,end)+'\n\n'+block.text+result.slice(end);}
+  else result=result.slice(0,anchor)+block.text+'\n\n'+result.slice(anchor);
+  existing.add(block.key);
+ }
+ return {ok:true,text:result};
+}
+
 function currentFields(){return Object.fromEntries(inputs.map(x=>[x.id,x.value]));}
 function syncAssembly(){
  if(!current)return;
  const s=mem(),data=assembleStudentFields(currentFields(),s.manual);
- autoFields.forEach(id=>{const input=$(id),value=data.fields[id]||'';if(!s.manual[id]&&input.value!==value)input.value=value;s.fields[id]=input.value;});
+ autoFields.filter(id=>id!=='ag-draft').forEach(id=>{const input=$(id),value=data.fields[id]||'';if(!s.manual[id]&&input.value!==value)input.value=value;s.fields[id]=input.value;});
+ const draft=$('ag-draft');
+ let conflict=false;
+ if(!s.manual['ag-draft']||draft.value===data.assembled){
+  if(draft.value!==data.assembled)draft.value=data.assembled;
+  delete s.manual['ag-draft'];s.assemblyBlocks=data.blocks;
+ }else{
+  const merged=mergeArticleBlocks(s.assemblyBlocks,data.blocks,draft.value);
+  if(merged.ok){if(draft.value!==merged.text)draft.value=merged.text;s.assemblyBlocks=data.blocks;if(draft.value===data.assembled)delete s.manual['ag-draft'];}
+  else conflict=true;
+ }
+ s.fields['ag-draft']=draft.value;
  const title=$('ag-title').value.trim(),intro=$('ag-intro').value.trim();
  $('atelier-assembled-title').textContent=substantive(title)?title:'Titre à préciser';
  $('atelier-assembled-intro').textContent=substantive(intro)?intro:'Introduction à compléter';
  partFields.forEach((id,i)=>{$('atelier-heading-'+(i+1)).textContent=data.titles[i]?'· '+data.titles[i]:'';});
  $('atelier-part4').hidden=!data.showFourth;
  $('atelier-plan-overflow').hidden=!data.overflow;
- const changed=s.manual['ag-draft']&&$('ag-draft').value!==data.assembled;
- $('atelier-draft-sync').textContent=changed?'Votre brouillon a été modifié. Vos nouvelles réponses restent dans les étapes précédentes ; vous pouvez les réassembler si vous le souhaitez.':'Votre titre, votre introduction, vos intertitres et vos paragraphes sont assemblés automatiquement.';
+ const changed=draft.value!==data.assembled;
+ $('atelier-draft-sync').textContent=conflict?'Une même partie a été modifiée dans les deux versions. Votre article est conservé. Réassemblez le brouillon si vous souhaitez reprendre les parties préparées.':changed?'Les parties sont synchronisées ; vos modifications personnelles dans l’article sont conservées.':'Les modifications apportées aux parties ci-dessus sont automatiquement reprises dans votre article.';
+ $('atelier-draft-sync').classList.toggle('atelier-sync-conflict',conflict);
  $('atelier-reassemble').disabled=!changed;
  const canIntro=substantive($('ag-constat').value);
  $('atelier-import-intro').disabled=!canIntro||!s.manual['ag-intro'];
