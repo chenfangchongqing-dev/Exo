@@ -356,6 +356,24 @@ function startRevision(k){
  if(!aiCode){pendingAI=req;$('atelier-ai-code').value='';$('atelier-ai-access-message').textContent='';if(typeof aiDialog.showModal==='function')aiDialog.showModal();else{pendingAI=null;st.status='error';st.error='Votre navigateur ne prend pas en charge cette fenêtre. Utilisez un navigateur à jour.';renderAI(k);}return;}
  runRevision(req);
 }
+// Keep diagnostic codes, not raw upstream messages, credentials or internal stack traces.
+function ideeHttpError(status,data,headers){
+ const d=data&&typeof data==='object'?data:{};
+ const candidates=[d.ErrorCode,d.errorCode,d.error_code,d.code,d.error?.code,headers?.get('x-fc-error-code')];
+ const code=candidates.find(v=>typeof v==='string'&&/^[A-Za-z][A-Za-z0-9_.-]{1,79}$/.test(v))||'';
+ const identifiers=[d.RequestId,d.requestId,d.request_id,headers?.get('x-fc-request-id')];
+ const rid=identifiers.find(v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,100}$/.test(v))||'';
+ const tag=' (HTTP '+status+(code?' · '+code:'')+(rid?' · Request ID : '+rid:'')+').';
+ if(status===412){
+  const reason=code==='CAFileNotFound'||code==='CAFilePermission'?'Le fichier de démarrage du serveur est absent ou inaccessible.':code==='CAExited'||code==='FunctionNotStarted'?'Le serveur pédagogique n’a pas pu démarrer ou s’est arrêté.':'Le serveur a refusé la requête (précondition non satisfaite). Une vérification du démarrage et des journaux FC est nécessaire.';
+  return 'Idée indisponible'+tag+' '+reason+' Votre texte est conservé. Contactez votre enseignante.';
+ }
+ if(status===429)return 'Le service reçoit trop de demandes'+tag+' Réessayez plus tard.';
+ if(status===401||status===403)return 'Code de classe refusé ou accès non autorisé'+tag+' Cliquez à nouveau pour saisir le code habituel.';
+ if(status===503)return 'Le service de révision n’est pas disponible'+tag+' Votre texte est conservé.';
+ return 'Le service Idée n’a pas fourni de réponse exploitable'+tag+' Votre texte est conservé.';
+}
+
 async function runRevision(req){
  if(aiBusy||!aiCode)return;
  if(state[req.topic]!==req.record||req.full!==req.record.fields['ag-'+req.k]&&req.topic!==current)return;
@@ -364,10 +382,10 @@ async function runRevision(req){
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),AI_TIMEOUT);
  try{
   const response=await fetch(revisionEndpoint(),{method:'POST',headers:{'Content-Type':'application/json','X-Class-Code':aiCode},body:JSON.stringify(getRevisionRequest(topics[req.topic],req.k,req.source)),signal:abort.signal,credentials:'omit',cache:'no-store'});
-  let data;try{data=await response.json();}catch{throw Error('Réponse du service Idée non lisible (HTTP '+response.status+').');}
-  if(response.status===401||response.status===403){aiCode='';throw Error('Code de classe refusé ou accès non autorisé. Cliquez à nouveau pour saisir le code habituel.');}
-  if(response.status===429)throw Error('Le service reçoit trop de demandes. Réessayez plus tard.');
-  if(!response.ok||!data||typeof data.reply!=='string'||!data.reply.trim())throw Error('Le service Idée n’a pas fourni de réponse exploitable (HTTP '+response.status+').');
+  let data=null;try{data=await response.json();}catch{}
+  if(response.status===401||response.status===403)aiCode='';
+  if(!response.ok)throw Error(ideeHttpError(response.status,data,response.headers));
+  if(!data||typeof data.reply!=='string'||!data.reply.trim())throw Error('Le service Idée n’a pas fourni de réponse exploitable (HTTP '+response.status+'). Votre texte est conservé.');
   const reply=data.reply.replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
   if(!reply)throw Error('Le service Idée n’a pas fourni de retour visible.');
   const decoded=decodeRevision(reply,req.source);
