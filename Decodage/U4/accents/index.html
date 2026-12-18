@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les accents du français · Unité 4 · Regards croisés</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#16213d;--blue:#4338aa;--light:#eeedff;--line:#dfe3f0}
+body{margin:0;background:#f8f9fd;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px 24px 48px}
+a{color:var(--blue);text-underline-offset:4px}
+nav,footer,.tools,.progress{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{font-weight:bold;font-size:15px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:bold;text-transform:uppercase;color:var(--blue);margin:25px 0 8px}
+h1{max-width:850px;font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;line-height:1.13;margin:0;text-wrap:balance}
+.intro{color:#475571;margin:13px 0 24px;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.box,aside{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 26px #29376508}
+video{display:block;aspect-ratio:16/9;width:100%;background:#121625}
+video::cue{color:white;background:rgba(9,13,31,.86);font-family:Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid #8976ff;outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.tools{justify-content:flex-start;padding:14px;gap:8px}
+.tools button,.progress button{padding:10px 14px;border-radius:10px;font-weight:bold;font-size:14px;border:1px solid #d6daed}
+.tools button[aria-pressed=true],.progress button{background:var(--blue);color:white}
+.progress{font-size:14px;color:var(--blue);padding:14px 16px 0}
+[hidden]{display:none!important}
+progress{accent-color:var(--blue);width:120px}
+h2{margin:0;padding:17px 18px 11px;font-size:19px}
+#list{padding:0 9px 10px}
+#list button{display:flex;width:100%;gap:14px;padding:10px;border-radius:8px;text-align:left;align-items:center;font-size:15px}
+time{font:600 13px/1.4 monospace;color:#586581}
+#list button:hover,.tools button:hover{background:#f4f5fd}
+#list button[aria-current],#list button[aria-current] time{color:var(--blue);background:var(--light);font-weight:bold}
+.note{margin:20px 0 0;color:#485574;font-size:15px;padding-left:16px;border-left:3px solid #b9b5ed}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:#566281;font-size:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:15px 14px 30px}.tools{padding:10px}.tools button{font-size:13px;padding:10px}.eyebrow{margin-top:18px}.intro{font-size:16px;margin-bottom:16px}.note{margin-top:15px}}
+</style>
+</head>
+<body><main>
+<nav><a href="../../#u4">← Regards croisés</a><span>Unité 4</span></nav>
+<p class="eyebrow">Décodage culturel · Vidéo · 11 min 19 s</p>
+<h1>Les accents du français en France et dans le monde</h1>
+<p class="intro">Écoutez deux extraits sans les sous-titres. Quels sons vous aident à distinguer les deux accents ?</p>
+<div class="grid"><div>
+<section class="box" aria-label="Lecteur vidéo">
+<video id="film" playsinline controls preload="metadata" poster="affiche.jpg" aria-label="Les accents du français">
+<track kind="subtitles" src="accents.fr.vtt" srclang="fr" label="Français" default>
+</video>
+<div id="loading" class="progress"><span id="status" role="status">Chargement de la vidéo…</span><progress id="bar" max="8" value="0" aria-label="Chargement"></progress><button id="retry" hidden>Réessayer</button></div>
+<div class="tools"><button id="cc" aria-pressed="true">Sous-titres FR · oui</button><button id="back" disabled>↶ 10 secondes</button></div>
+</section>
+<p class="note">Les extraits donnent des exemples de prononciation. Dans une même région, les accents varient aussi d’une personne à l’autre.</p>
+</div>
+<aside><h2>Réécouter un passage</h2><div id="list"></div></aside></div>
+<footer><span>Les langues sont-elles sacrées ?</span><a href="https://www.youtube.com/watch?v=ximD5CI1iJE" target="_blank" rel="noopener noreferrer">Vidéo originale sur YouTube ↗</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const film=byId('film'), track=film.textTracks[0], cc=byId('cc'), back=byId('back');
+const chapters=[[0,'Introduction'],[156,'Paris'],[210.96,'Le titi parisien'],[249.42,'Le Sud et Toulouse'],[310.74,'Marseille'],[373.35,'Le Nord et les Ch’tis'],[428.27,'Le Québec'],[482.30,'La Belgique'],[515.44,'La Suisse'],[554.58,'Les Antilles'],[616.14,'Le Cameroun'],[657.63,'Conclusion']];
+const buttons=chapters.map(([start,name])=>{
+ const b=document.createElement('button'),time=document.createElement('time');
+ time.textContent=[Math.floor(start/60),Math.floor(start%60)].map(n=>String(n).padStart(2,'0')).join(':');
+ b.append(time,name);b.disabled=true;
+ b.onclick=()=>{film.currentTime=start;film.play().catch(()=>{});if(matchMedia('(max-width:800px)').matches)film.scrollIntoView({block:'center'});};
+ byId('list').append(b);return b;
+});
+function mark(){
+ const t=film.currentTime;
+ buttons.forEach((b,i)=>{if(t>=chapters[i][0]&&(!chapters[i+1]||t<chapters[i+1][0])) b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+}
+film.addEventListener('timeupdate',mark);mark();
+back.onclick=()=>{film.currentTime=Math.max(0,film.currentTime-10);};
+function sync(){
+ const on=track.mode==='showing';
+ cc.setAttribute('aria-pressed',String(on));cc.textContent='Sous-titres FR · '+(on?'oui':'non');
+}
+cc.onclick=()=>{track.mode=track.mode==='showing'?'disabled':'showing';sync();};
+film.textTracks.addEventListener('change',sync);
+track.mode='showing';sync();
+const parts=Array(8).fill(null),loading=byId('loading'),retry=byId('retry'),bar=byId('bar'),msg=byId('status');
+function fail(){loading.hidden=false;msg.textContent='Impossible de charger la vidéo.';bar.hidden=true;retry.hidden=false;}
+async function load(){
+ retry.hidden=true;bar.hidden=false;msg.textContent='Chargement de la vidéo…';
+ const pending=parts.map((p,i)=>i).filter(i=>!parts[i]);
+ async function next(){
+  while(pending.length){
+   const i=pending.shift();
+   const res=await fetch('part-0'+i);
+   if(!res.ok)throw Error();
+   const part=await res.blob();
+   if(part.size!==(i===7?1350821:3145728))throw Error();
+   parts[i]=part;bar.value=parts.filter(Boolean).length;
+  }
+ }
+ await Promise.allSettled([next(),next(),next(),next()]);
+ if(parts.includes(null)){fail();return;}
+ if(film.src)URL.revokeObjectURL(film.src);
+ film.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+}
+film.addEventListener('loadedmetadata',()=>{loading.hidden=true;buttons.forEach(b=>b.disabled=false);back.disabled=false;sync();});
+film.addEventListener('error',fail);retry.onclick=load;load();
+</script></body></html>
