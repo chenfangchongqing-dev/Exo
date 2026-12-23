@@ -71,7 +71,7 @@ header,nav,footer{position:relative;z-index:23}
 #inkSwitch[aria-pressed="true"]{color:#142e3a;background:#ffdf8b;border-color:#ffdf8b}
 #inkBar{position:fixed;top:6px;left:10px;z-index:30;display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:calc(100vw - 12px);padding:6px 8px;background:#fffefa;border:1px solid #a1b4ba;box-shadow:0 4px 20px #09253838;border-radius:13px;font:600 16px/1.2 Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#163140}
 #inkBar button,#inkBar select{font-size:15px;padding:6px 9px;line-height:1.2;min-height:35px;border-radius:7px}
-#inkBar button.on{background:#184659;color:white;border-color:#184659}
+#inkBar button.on:not(.swatch){background:#184659;color:white;border-color:#184659}
 #inkBar .swatch{width:31px;height:31px;min-height:31px;border:3px solid white;border-radius:50%;background:var(--swatch);padding:0;box-shadow:0 0 0 1px #c3cdcf;margin:0 1px}
 #inkBar .swatch.on{box-shadow:0 0 0 2px #102d35}
 #inkBar #grip{cursor:move;touch-action:none;user-select:none;letter-spacing:-3px;font-size:19px;padding:4px 6px 4px 2px;color:#5e727c}
