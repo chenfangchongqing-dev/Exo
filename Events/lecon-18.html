@@ -92,14 +92,14 @@ header,nav,footer{position:relative;z-index:23}
 .scriptPanel mark{color:inherit;background:transparent}
 .scriptPanel.showWords mark{background:#ffdf78;color:#432a02;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .scriptPanel .tools button[aria-pressed="true"]{background:#ffe69b;color:#5e3300;border-color:#c8831b}
-</style></head>
+.familyPair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.familyThumb{display:block;overflow:hidden;padding:0;background:white;cursor:zoom-in;width:100%}.familyThumb img{display:block;width:100%;aspect-ratio:2.46;object-fit:cover;object-position:center 92%}.familyThumb span{display:block;padding:6px}.familyOverlay{position:fixed;inset:0;background:#101820;z-index:19;display:flex;align-items:center;justify-content:center;padding:12px}.familyOverlay[hidden]{display:none}.familyOverlay img{max-width:96vw;max-height:94vh;object-fit:contain}.familyOverlay button{position:absolute;right:16px;top:16px;z-index:1;background:white;color:#111;font-size:24px}body.familyOpen #inkLayer{position:fixed;z-index:24}body.familyOpen header,body.familyOpen nav,body.familyOpen footer{visibility:hidden}@media(max-width:750px){.familyPair{grid-template-columns:1fr}}</style></head>
 <body>
 <header><strong><svg viewBox="0 0 36 34" fill="none" stroke="#ffdc88" stroke-width="2.4"><path d="M3 13v17h30V13H3L2 7l29-5 1 6-29 5M11 6l5 4m4-6 5 5M12 14l-4 6m15-6-4 6M4 20h28"/></svg><b>A1</b> Leçon 18 · Personnalités</strong>
 <div class="row"><button id="inkSwitch" aria-pressed="false" title="P 切换画笔与操作，Esc 收起">✎ 画笔</button><button id="lang" aria-pressed="true">中文提示 ✓</button><button onclick="by('work').showModal()">Devoirs</button><button id="full">⛶ Plein écran</button></div></header>
 <nav id="nav" aria-label="Activités"></nav>
 <main id="main"></main>
 <footer><button id="prev">← Retour</button><span class="hint" id="progress"></span><button class="go" id="next">Suite →</button></footer>
-<svg id="inkLayer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+<div id="familyOverlay" class="familyOverlay" hidden role="dialog" aria-label="Photo de famille"><img src="famille-lecon18.webp" alt="Activité : Qui est qui ?"><button onclick="closeFamily()" aria-label="Fermer">×</button></div><svg id="inkLayer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
 <div id="inkBar" hidden role="group" aria-label="课堂画笔">
 <span id="grip" title="拖动工具栏">⠿</span>
 <button id="inkPointer" title="切换到网页操作，保留笔迹">操作</button>
@@ -140,7 +140,7 @@ const film=poster+fold('L’histoire en quatre phrases',para('Dans le futur, le 
 const words=fold('Boîte à outils · Le film',lex('la Terre~地球|le Soleil~太阳|une étoile~恒星、星星|le système solaire~太阳系|un moteur~发动机|s’affaiblir~衰退、变弱|sauver la Terre~拯救地球|le sauvetage~救援|une mission délicate~一项棘手的任务|la domination~统治、控制'));
 const traits=fold('Le caractère et les qualités',lex('sympathique / sympa~友好的|agréable~讨人喜欢的|modeste~谦虚的|intelligent / intelligente~聪明的|joyeux / joyeuse~快乐的|sérieux / sérieuse~认真的|courageux / courageuse~勇敢的|drôle~有趣的|heureux / heureuse~幸福的|triste~伤心的')+example('Il est sérieux. Elle est sérieuse. Ils sont sérieux. Elles sont sérieuses.'));
 const portraitWords=()=>lex('jeune / âgé(e)~年轻的／年长的|grand(e) / petit(e)~个子高／矮|de taille moyenne~中等身材|mince / un peu rond(e)~苗条／有点圆润|les cheveux courts / longs~短发／长发|les cheveux blonds / châtains~金发／栗色头发|les cheveux bruns / noirs~深棕发／黑发|les cheveux gris / blancs~灰发／白发|les yeux bleus / noirs~蓝眼睛／黑眼睛|les yeux marron~棕色眼睛');
-const physique=fold('La description physique',portraitWords()+example('<b>Sur une photo de famille</b> '+z('看全家福认人')+'<br>— C’est ta sœur, à gauche ?<br>— Non, c’est ma cousine. Ma sœur a les cheveux courts et bruns.<br>— Ah, elle porte des lunettes ?<br>— Oui, c’est elle !'));
+const physique=fold('La description physique',portraitWords()+'<div class="familyPair"><div>'+example('<b>Sur une photo de famille</b> '+z('看全家福认人')+'<br>— C’est ta sœur, à gauche ?<br>— Non, c’est ma cousine. Ma sœur a les cheveux courts et bruns.<br>— Ah, elle porte des lunettes ?<br>— Oui, c’est elle !')+'</div><button class="familyThumb" onclick="openFamily()" aria-label="Agrandir la photo de famille"><img src="famille-lecon18.webp" alt="Photo de famille, huit personnes numérotées"><span>⛶ Agrandir</span></button></div><p>Qui est la sœur ? Qui est la cousine ?</p><p>Choisissez un personnage, décrivez-le à votre voisin(e) pour qu’il/elle devine !</p>');
 const lecturePhysique=fold('La description physique',portraitWords()+example('Elle a les cheveux longs et bruns. '+z('她留着深棕色长发。')+'<br>Elle a les cheveux longs et noirs. '+z('她留着黑色长发。')));
 const grammaire=fold('C’est… / Il est… / Elle a…',para('C’est <b>une actrice chinoise</b>. Elle est <b>actrice</b>.|C’est <b>un acteur français</b>. Il est <b>grand</b>.|Elle a <b>25 ans</b>. Elle a <b>les yeux bleus</b>.|C’est <b>un bon acteur</b>. C’est <b>une bonne actrice</b>.|C’est <b>un bel homme</b>. C’est <b>une belle femme</b>.')+example('Mon acteur préféré → mes acteurs préférés<br>Notre film préféré → nos films préférés<br>Sa personnalité préférée → ses personnalités préférées'));
 const split=(left,right,cl='')=>'<div class="grid '+cl+'"><div>'+left+'</div><div>'+right+'</div></div>',card=x=>'<div class="card">'+x+'</div>',lead=x=>'<p class="lead">'+x+'</p>',model=x=>fold('Un exemple',para(x));
@@ -411,5 +411,8 @@ if(typeof ResizeObserver!=='undefined'){
  new MutationObserver(()=>{if(!gesture&&pagesInk[page].strokes.length)renderPen()}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','class']})
 }
 
+function openFamily(){by('familyOverlay').hidden=false;document.body.classList.add('familyOpen');renderPen()}
+function closeFamily(){by('familyOverlay').hidden=true;document.body.classList.remove('familyOpen');renderPen()}
+document.addEventListener('keydown',e=>{if(!by('familyOverlay').hidden&&e.key==='Escape'){closeFamily();e.preventDefault()}});
 go(0);
 </script></body></html>
