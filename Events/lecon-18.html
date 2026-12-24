@@ -115,7 +115,7 @@ header,nav,footer{position:relative;z-index:23}
 <button id="inkClear" title="仅清空此页，可撤销">清空本页</button>
 <button id="inkClose" title="收起工具栏，保留笔迹（Esc）" aria-label="收起画笔">×</button>
 </div>
-<dialog id="work"><div class="bar"><h2>Après le cours</h2><button onclick="by('work').close()">Fermer ×</button></div><p><b>1. Livre de l’élève · Leçon 18</b></p><p>Faites les exercices 10 à 14. On répond à vos questions mercredi prochain.</p><p class="zh">《大家的法语 1》学生用书第 18 课，第 10–14 题，下周三答疑。以老师布置的练习为准。</p><hr><p><b>2. Vidéo · Portrait de famille</b></p><p>Regardez la vidéo et faites les exercices.</p><p class="zh">完成《Portrait de famille》视听练习。</p></dialog>
+<dialog id="work"><div class="bar"><h2>Après le cours</h2><button onclick="by('work').close()">Fermer ×</button></div><p>1. <b>Cahier d'activité · Leçon 18</b></p><p>Faites les exercices 10 à 14. 周三课堂答疑。</p><p class="zh">《大家的法语 1》练习册第 18 课，第 10–14 题。以老师布置的练习为准。</p><hr><p><b>2. Vidéo · Portrait de famille</b></p><p>Regardez la vidéo et faites les exercices.</p><p class="zh">完成《Portrait de famille》视听练习。</p></dialog>
 <script>
 const by=id=>document.getElementById(id),main=by('main'),names=['Mise en commun','Exposé','Comprendre','Écouter','Communication'];
 const z=t=>'<span class="zh" lang="zh-CN">'+t+'</span>',fold=(t,v)=>'<details><summary>'+t+'</summary><div class="inside">'+v+'</div></details>',para=s=>s.split('|').map(x=>'<p>'+x+'</p>').join(''),lex=s=>'<div class="lex">'+s.split('|').map(x=>{let [a,b]=x.split('~');return '<p>'+a+' '+z(b)+'</p>'}).join('')+'</div>',qs=s=>'<ol class="questions">'+s.split('|').map(x=>'<li><span>'+x+'</span></li>').join('')+'</ol>',example=s=>'<div class="example">'+s+'</div>';
