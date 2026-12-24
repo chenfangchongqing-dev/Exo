@@ -92,14 +92,35 @@ header,nav,footer{position:relative;z-index:23}
 .scriptPanel mark{color:inherit;background:transparent}
 .scriptPanel.showWords mark{background:#ffdf78;color:#432a02;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .scriptPanel .tools button[aria-pressed="true"]{background:#ffe69b;color:#5e3300;border-color:#c8831b}
-.familyPair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.familyThumb{display:block;overflow:hidden;padding:0;background:white;cursor:zoom-in;width:100%}.familyThumb img{display:block;width:100%;aspect-ratio:2.46;object-fit:cover;object-position:center 92%}.familyThumb span{display:block;padding:6px}.familyOverlay{position:fixed;inset:0;background:#101820;z-index:19;display:flex;align-items:center;justify-content:center;padding:12px}.familyOverlay[hidden]{display:none}.familyOverlay img{max-width:96vw;max-height:94vh;object-fit:contain}.familyOverlay button{position:absolute;right:16px;top:16px;z-index:1;background:white;color:#111;font-size:24px}body.familyOpen #inkLayer{position:fixed;z-index:24}body.familyOpen header,body.familyOpen nav,body.familyOpen footer{visibility:hidden}@media(max-width:750px){.familyPair{grid-template-columns:1fr}}</style></head>
+.familyPair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.familyThumb{display:block;overflow:hidden;padding:0;background:white;cursor:zoom-in;width:100%}.familyThumb img{display:block;width:100%;aspect-ratio:2.46;object-fit:cover;object-position:center 92%}.familyThumb span{display:block;padding:6px}.familyOverlay{position:fixed;inset:0;background:#101820;color:white;z-index:19;overflow:auto;padding:1vh 1.5vw;display:flex;flex-direction:column;align-items:center;gap:1vh}
+.familyOverlay[hidden],.familyOverlay [hidden]{display:none}
+.familyActions{position:sticky;top:0;display:flex;align-items:center;justify-content:center;gap:.5em;flex-wrap:wrap;font:600 clamp(16px,2.6vh,30px)/1.15 Arial;background:#101820;width:100%;z-index:1}
+.familyActions strong{margin-right:auto;color:#ffdc88}
+.familyActions button{font-size:1em;line-height:1.15;padding:.28em .65em}
+.familyActions button[aria-pressed=true]{background:#ffdc88;color:#132b3a;border-color:#ffdc88}
+.familyText{flex:none;width:100%;font:600 max(22px,min(4.16vw,5.85vh))/1.14 Arial,sans-serif;background:#fff3db;color:#132b3a;border-left:.2em solid #f18a36;border-radius:.26em;padding:.24em .45em}
+.familyText div{padding-left:1.28em;text-indent:-1.28em}
+.familyText div:nth-child(even){color:#005b53}
+.familyText span{display:block;text-indent:0}
+.familyCrop{flex:none;position:relative;overflow:hidden;border-radius:12px;aspect-ratio:2.466;width:min(97vw,132vh);margin:auto}
+.familyCrop img{position:absolute;display:block;max-width:none;width:106.65%;height:auto;left:-3.33%;top:0;transform:translateY(-45.2%)}
+.familyOverlay[data-mode="2"] .familyCrop{width:min(97vw,216vh)}
+body.familyOpen{overflow:hidden}
+@media(max-width:860px){.familyActions strong{display:none}.familyActions{gap:4px;font-size:15px}.familyActions button{padding:.4em}.familyCrop{margin:0 auto}}
+body.familyOpen #inkLayer{position:fixed;z-index:24}body.familyOpen header,body.familyOpen nav,body.familyOpen footer{visibility:hidden}@media(max-width:750px){.familyPair{grid-template-columns:1fr}}</style></head>
 <body>
 <header><strong><svg viewBox="0 0 36 34" fill="none" stroke="#ffdc88" stroke-width="2.4"><path d="M3 13v17h30V13H3L2 7l29-5 1 6-29 5M11 6l5 4m4-6 5 5M12 14l-4 6m15-6-4 6M4 20h28"/></svg><b>A1</b> Leçon 18 · Personnalités</strong>
 <div class="row"><button id="inkSwitch" aria-pressed="false" title="P 切换画笔与操作，Esc 收起">✎ 画笔</button><button id="lang" aria-pressed="true">中文提示 ✓</button><button onclick="by('work').showModal()">Devoirs</button><button id="full">⛶ Plein écran</button></div></header>
 <nav id="nav" aria-label="Activités"></nav>
 <main id="main"></main>
 <footer><button id="prev">← Retour</button><span class="hint" id="progress"></span><button class="go" id="next">Suite →</button></footer>
-<div id="familyOverlay" class="familyOverlay" hidden role="dialog" aria-label="Photo de famille"><img src="famille-lecon18.webp" alt="Activité : Qui est qui ?"><button onclick="closeFamily()" aria-label="Fermer">×</button></div><svg id="inkLayer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+<div id="familyOverlay" class="familyOverlay" hidden role="dialog" aria-modal="true" aria-label="Sur une photo de famille">
+<div class="familyActions"><strong>Sur une photo de famille</strong>
+<button onclick="familyMode(0)">Dialogue</button><button onclick="familyMode(1)">Consignes</button><button onclick="familyMode(2)">Photo seule</button>
+<button onclick="closeFamily()" aria-label="Fermer">✕</button></div>
+<div class="familyText" id="familyTalk"><div>— C’est ta sœur, à gauche ?</div><div>— Non, c’est ma cousine.<span>Ma sœur a les cheveux courts et bruns.</span></div><div>— Ah, elle porte des lunettes ?</div><div>— Oui, c’est elle !</div></div>
+<div class="familyText" id="familyTask" hidden><div>1. Qui est la sœur ? Qui est la cousine ?</div><div>2. Choisissez un personnage, décrivez-le à votre voisin(e) pour qu’il/elle devine !</div></div>
+<div class="familyCrop"><img src="famille-lecon18.webp" alt="Photo de famille, huit personnes numérotées de 1 à 8"></div></div><svg id="inkLayer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
 <div id="inkBar" hidden role="group" aria-label="课堂画笔">
 <span id="grip" title="拖动工具栏">⠿</span>
 <button id="inkPointer" title="切换到网页操作，保留笔迹">操作</button>
@@ -288,12 +309,14 @@ by('prev').disabled=!i;by('next').textContent=i===12?'Devoirs →':(section(i+1)
 by('prev').onclick=()=>go(page-1);by('next').onclick=()=>go(page+1);
 by('lang').onclick=e=>{const off=document.body.classList.toggle('fr');e.currentTarget.textContent=off?'中文提示':'中文提示 ✓';e.currentTarget.setAttribute('aria-pressed',!off);by('progress').textContent=(page+1)+' / 13     ·     ← → '+(off?'Clavier':'键盘翻页')};
 by('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{by('full').textContent='F11 / ⌃⌘F'}};document.onfullscreenchange=()=>by('full').textContent=document.fullscreenElement?'⛶ Quitter':'⛶ Plein écran';
-document.addEventListener('keydown',e=>{if(by('work').open||e.target.matches('input,textarea,select,audio')||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(page+(e.key==='ArrowRight'?1:-1))}});
+document.addEventListener('keydown',e=>{if(!by('familyOverlay').hidden||by('work').open||e.target.matches('input,textarea,select,audio')||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(page+(e.key==='ArrowRight'?1:-1))}});
 const ink=by('inkLayer'),palette=by('inkBar'),penSwitch=by('inkSwitch');
-const pagesInk=Array.from({length:13},()=>({strokes:[],undo:[]}));
+const pagesInk=Array.from({length:16},()=>({strokes:[],undo:[]}));
+function currentInk(){const box=by('familyOverlay');return pagesInk[box.hidden?page:13+Number(box.dataset.mode||0)]}
 let penMode='off',inkColor='#db262b',gesture=null,dragBar=null;
 const anchorSelector='.scriptPanel p,.scriptPanel,.option,.scene,.slip li,.slip address,.slip,summary,.inside p,.inside,.caption,.questions li,.clueNote,.answer,.card,.poster,.lead,.bar,.player,.tools,textarea,.example,main';
 function locateInk(x,y){
+ if(!by('familyOverlay').hidden)return {sel:'familyOverlay',index:0};
  const all=Array.from(main.querySelectorAll(anchorSelector));
  const under=typeof document.elementsFromPoint==='function'?document.elementsFromPoint(x,y):[];
  const el=under.find(e=>all.includes(e))||main;
@@ -305,6 +328,7 @@ function locateInk(x,y){
  return {sel,index};
 }
 function frameFor(a){
+ if(a.sel==='familyOverlay')return {x:0,y:0,w:innerWidth,h:innerHeight};
  const el=a.sel==='main'?main:main.querySelectorAll(a.sel)[a.index];
  if(!el||!el.getClientRects().length)return null;
  const rect=el.getBoundingClientRect(),layer=ink.getBoundingClientRect();
@@ -317,16 +341,16 @@ function offsetFor(s){
 function pathFor(s){return 'M'+s.points.map(p=>p[0]+','+p[1]).join(' L')+(s.points.length===1?' l0.01,0':'')}
 function renderPen(){
  ink.replaceChildren();
- for(const s of pagesInk[page].strokes){
+ for(const s of currentInk().strokes){
   const o=offsetFor(s);if(!o)continue;
   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
   for(const [k,v] of Object.entries({d:pathFor(s),stroke:s.color,'stroke-linecap':'round','stroke-linejoin':'round','stroke-width':s.size,'vector-effect':'non-scaling-stroke',fill:'none',transform:'translate('+o.x+' '+o.y+') scale('+o.sx+' '+o.sy+')'}))path.setAttribute(k,v);
   ink.appendChild(path);
  }
- by('inkUndo').disabled=!pagesInk[page].undo.length;by('inkClear').disabled=!pagesInk[page].strokes.length;
+ by('inkUndo').disabled=!currentInk().undo.length;by('inkClear').disabled=!currentInk().strokes.length;
 }
 function saveInk(){
- const state=pagesInk[page];state.undo.push(state.strokes.slice());if(state.undo.length>80)state.undo.shift();
+ const state=currentInk();state.undo.push(state.strokes.slice());if(state.undo.length>80)state.undo.shift();
 }
 function endInk(){gesture=null}
 function penModeSet(mode){
@@ -341,8 +365,8 @@ function penModeSet(mode){
  palette.querySelectorAll('.swatch').forEach(b=>{const current=b.dataset.color===inkColor;b.classList.toggle('on',current);b.setAttribute('aria-pressed',String(current))});
  renderPen()
 }
-function undoInk(){endInk();const state=pagesInk[page];if(state.undo.length)state.strokes=state.undo.pop();renderPen()}
-function clearInk(){endInk();const state=pagesInk[page];if(state.strokes.length){saveInk();state.strokes=[]}renderPen()}
+function undoInk(){endInk();const state=currentInk();if(state.undo.length)state.strokes=state.undo.pop();renderPen()}
+function clearInk(){endInk();const state=currentInk();if(state.strokes.length){saveInk();state.strokes=[]}renderPen()}
 function hitStroke(s,x,y){
  const o=offsetFor(s);if(!o)return false;
  const r=10+s.size/2;
@@ -359,7 +383,7 @@ function inkAt(e){
 }
 function addPoint(e){
  if(!gesture||gesture.id!==e.pointerId)return;
- const [x,y]=inkAt(e),state=pagesInk[page];
+ const [x,y]=inkAt(e),state=currentInk();
  if(gesture.erase){
   const next=state.strokes.filter(s=>!hitStroke(s,x,y));
   if(next.length!==state.strokes.length){if(!gesture.saved){saveInk();gesture.saved=true}state.strokes=next;renderPen()}
@@ -377,7 +401,7 @@ ink.onpointerdown=e=>{
  else{
   const anchor=locateInk(e.clientX,e.clientY),f=frameFor(anchor);if(!f||!f.w)return;
   const s={anchor,w:f.w,h:f.h,color:inkColor,size:Number(by('inkSize').value)||4,points:[]};
-  saveInk();pagesInk[page].strokes.push(s);gesture={id:e.pointerId,stroke:s,frame:f}
+  saveInk();currentInk().strokes.push(s);gesture={id:e.pointerId,stroke:s,frame:f}
  }
  addPoint(e)
 };
@@ -408,10 +432,16 @@ if(typeof ResizeObserver!=='undefined'){
  const observer=new ResizeObserver(()=>{if(!gesture)renderPen()});
  observer.observe(main);observer.observe(document.body);
  window.addEventListener('resize',()=>{if(!palette.hidden&&palette.style.left)moveBar(palette.offsetLeft,palette.offsetTop);renderPen()});
- new MutationObserver(()=>{if(!gesture&&pagesInk[page].strokes.length)renderPen()}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','class']})
+ new MutationObserver(()=>{if(!gesture&&currentInk().strokes.length)renderPen()}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','class']})
 }
 
-function openFamily(){by('familyOverlay').hidden=false;document.body.classList.add('familyOpen');renderPen()}
+function familyMode(n){
+ const box=by('familyOverlay');box.dataset.mode=n;box.scrollTop=0;
+ by('familyTalk').hidden=n!==0;by('familyTask').hidden=n!==1;
+ box.querySelectorAll('.familyActions button[onclick^="familyMode"]').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+ renderPen()
+}
+function openFamily(){by('familyOverlay').hidden=false;document.body.classList.add('familyOpen');familyMode(0);by('familyOverlay').querySelector('button').focus({preventScroll:true})}
 function closeFamily(){by('familyOverlay').hidden=true;document.body.classList.remove('familyOpen');renderPen()}
 document.addEventListener('keydown',e=>{if(!by('familyOverlay').hidden&&e.key==='Escape'){closeFamily();e.preventDefault()}});
 go(0);
