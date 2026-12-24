@@ -99,7 +99,7 @@ export async function onRequest(ctx){
  if(/^\/(?:src|db)(?:\/|$)/.test(normalized))return new Response("Not found",{status:404});
  if(path==="/_gallery/fingerprint"||path==="/Events/_gallery"){
   if(env.EXO_AUTH_MODE==="individual")return new Response("Unavailable",{status:403});
-  return galleryBridge(request,env,path);
+  return galleryBridge(request,env,path).catch(()=>new Response('Service unavailable',{status:503}));
  }
  // Pilot mode provides optional personal logins. Individual mode replaces shared passwords
  // across all learning modules, including the previously public Café de Flore game.
@@ -182,7 +182,7 @@ async function galleryBridge(request,env,path) {
  const data=await request.json().catch(()=>null);
  if(!data||!["list","index","get","hide","delete","close","create"].includes(data.op)||JSON.stringify(data).length>18000)return respond("Invalid action",400);
  const {op,c="",num=0,j={}}=data;
- const r=await fetch("https://obsfnzehwcfimwccdozp.supabase.co/rest/v1/rpc/gallery_for_staff",{method:"POST",redirect:"error",headers:{"Content-Type":"application/json",apikey:"sb_publishable_QaVq1fw20uI_zbUVOs-SgA_AxAcSmub"},body:JSON.stringify({proof,op,c,num,j})});
+ const r=await fetch("https://obsfnzehwcfimwccdozp.supabase.co/rest/v1/rpc/gallery_for_staff",{method:"POST",redirect:"manual",headers:{"Content-Type":"application/json",apikey:"sb_publishable_QaVq1fw20uI_zbUVOs-SgA_AxAcSmub"},body:JSON.stringify({proof,op,c,num,j})});
  if(!r.ok)return respond("Galerie indisponible",502);
  return new Response(r.body,{headers:{"Content-Type":"application/json","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
 }
